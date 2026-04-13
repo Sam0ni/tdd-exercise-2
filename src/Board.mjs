@@ -5,6 +5,7 @@ export class Board {
   constructor(width, height) {
     this.width = width;
     this.height = height;
+    this.currentFallingHeight = 0;
     this.board = [];
     for (let h = 0; h < this.height; ++h) {
       this.board[h] = []
@@ -26,6 +27,7 @@ export class Board {
   }
 
   drop(block) {
+    this.currentFallingHeight = 0;
     let middle = Math.floor(this.width/2);
     this.board[0][middle] = block
   }
