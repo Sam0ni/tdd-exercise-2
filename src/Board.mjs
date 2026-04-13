@@ -24,4 +24,9 @@ export class Board {
     }
     return board;
   }
+
+  drop(block) {
+    let middle = Math.floor(this.width/2);
+    this.board[0][middle] = block
+  }
 }
