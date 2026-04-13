@@ -42,5 +42,10 @@ export class Board {
     let fallingBlock = this.board[this.currentFallingHeight][middle];
     this.board[this.currentFallingHeight + 1][middle] = fallingBlock;
     this.board[this.currentFallingHeight][middle] = ".";
+    this.currentFallingHeight += 1;
+  }
+
+  hasFalling() {
+    return this.falling;
   }
 }
