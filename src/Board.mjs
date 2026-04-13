@@ -1,0 +1,20 @@
+export class Board {
+  width;
+  height;
+
+  constructor(width, height) {
+    this.width = width;
+    this.height = height;
+  }
+
+  toString() {
+    let board = "";
+    for (let h = 0; h < this.height; ++h) {
+      for (let w = 0; w < this.width; ++w) {
+        board += ".";
+      }
+      board += "\n";
+    }
+    return board;
+  }
+}
