@@ -38,6 +38,10 @@ export class Board {
   }
 
   tick() {
+    if (this.currentFallingHeight + 1 == this.height) {
+      this.falling = false;
+      return;
+    }
     let middle = Math.floor(this.width/2);
     let fallingBlock = this.board[this.currentFallingHeight][middle];
     this.board[this.currentFallingHeight + 1][middle] = fallingBlock;
