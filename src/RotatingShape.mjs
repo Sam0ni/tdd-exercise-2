@@ -6,10 +6,17 @@ export class RotatingShape {
     }
 
     static fromString(shape) {
-        return new RotatingShape(shape.replaceAll(" ", '') + "\n")
+        return new RotatingShape(shape.replaceAll(" ", '').split("\n").map((row) => row.split("")))
     }
 
     toString() {
-        return this.shape;
+        let shapeString = ""
+        for (let h = 0; h < this.shape.length; ++h) {
+            for (let w = 0; w < this.shape[0].length; ++w) {
+                shapeString += this.shape[h][w];
+            }
+            shapeString += "\n";
+        }
+        return shapeString;
     }
 }
