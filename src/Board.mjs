@@ -31,4 +31,11 @@ export class Board {
     let middle = Math.floor(this.width/2);
     this.board[0][middle] = block
   }
+
+  tick() {
+    let middle = Math.floor(this.width/2);
+    let fallingBlock = this.board[this.currentFallingHeight][middle];
+    this.board[this.currentFallingHeight + 1][middle] = fallingBlock;
+    this.board[this.currentFallingHeight][middle] = ".";
+  }
 }
