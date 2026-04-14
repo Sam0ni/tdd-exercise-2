@@ -36,16 +36,11 @@ export class RotatingShape {
 
     rotateRight() {
         let newShape = createBlock(this.shape[0].length, this.shape.length)
-        newShape[0][2] = this.shape[0][0]
-        newShape[1][2] = this.shape[0][1]
-        newShape[2][2] = this.shape[0][2]
-        newShape[2][1] = this.shape[1][2]
-        newShape[2][0] = this.shape[2][2]
-        newShape[1][0] = this.shape[2][1]
-        newShape[0][0] = this.shape[2][0]
-        newShape[0][1] = this.shape[1][0]
-
-        newShape[1][1] = this.shape[1][1]
+        for (let w = this.shape[0].length - 1; w >= 0; --w) {
+            for (let h = 0; h < this.shape.length; ++h) {
+                newShape[h][w] = this.shape[this.shape.length - 1 - w][h]
+            }
+        }
         return new RotatingShape(newShape)
     }
 }
