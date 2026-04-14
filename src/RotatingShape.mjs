@@ -35,7 +35,7 @@ export class RotatingShape {
     }
 
     rotateRight() {
-        let newShape = [[],[],[]]
+        let newShape = createBlock(this.shape[0].length, this.shape.length)
         newShape[0][2] = this.shape[0][0]
         newShape[1][2] = this.shape[0][1]
         newShape[2][2] = this.shape[0][2]
