@@ -40,6 +40,11 @@ export class Board {
     } else {
       this.currentBlock = block
       let currentBlockMiddle = Math.floor(block.width/2);
+      for (let h = 0; h < block.height; ++h) {
+        for (let w = middle-currentBlockMiddle; w < middle-currentBlockMiddle+block.width; ++w) {
+          this.board[h][w] = block.blockAt(h, w-(middle-currentBlockMiddle))
+        }
+      }
     }
   }
 
