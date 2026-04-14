@@ -9,6 +9,16 @@ export class RotatingShape {
         return new RotatingShape(shape.replaceAll(" ", '').split("\n").map((row) => row.split("")))
     }
 
+    createBlock(width, height) {
+        let block = [];
+        for (let h = 0; h < height; ++h) {
+            block[h] = [];
+            for (let w = 0; w < height; ++w) {
+                block[h][w] = ".";
+            }
+        }
+    }
+
     toString() {
         let shapeString = ""
         for (let h = 0; h < this.shape.length; ++h) {
