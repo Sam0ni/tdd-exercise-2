@@ -38,7 +38,8 @@ export class Board {
     if (typeof block === "string") {
       this.board[0][middle] = block
     } else {
-      
+      this.currentBlock = block
+      let currentBlockMiddle = Math.floor(block.width/2);
     }
   }
 
