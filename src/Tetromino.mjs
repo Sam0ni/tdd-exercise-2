@@ -5,6 +5,12 @@ export class Tetromino {
 
     static T_SHAPE = Tetromino.fromString(".T.\nTTT\n...")
 
+    static I_SHAPE = Tetromino.fromString(`.....
+       .....
+       IIII.
+       .....
+       .....`)
+
     constructor(shape) {
         this.shape = shape
     }
