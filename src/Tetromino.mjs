@@ -13,6 +13,10 @@ export class Tetromino {
         return this.shape.toString()
     }
 
+    rotateRight() {
+        return new Tetromino(this.shape.rotateRight())
+    }
+
     static fromString(string) {
         return new Tetromino(RotatingShape.fromString(string))
     }
