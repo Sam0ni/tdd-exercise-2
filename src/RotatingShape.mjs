@@ -56,4 +56,8 @@ export class RotatingShape {
     width() {
         return this.#shape[0].length
     }
+
+    blockAt(h, w) {
+        return this.#shape[h][w];
+    }
 }

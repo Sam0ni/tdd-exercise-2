@@ -41,6 +41,10 @@ export class Tetromino {
         return this.orientations[this.currentOrientation].width()
     }
 
+    blockAt(h, w) {
+        return this.orientations[this.currentOrientation].blockAt(h, w)
+    }
+
     static fromString(string, currentOrientation, numberOfOrientations) {
         let shape = RotatingShape.fromString(string)
         let orientations = [
