@@ -14,7 +14,7 @@ export class Tetromino {
 
     constructor(shape, currentOrientation) {
         this.shape = shape
-        this.currentOrientation = currentOrientation
+        this.currentOrientation = (currentOrientation + shape.length) % shape.length
     }
 
     toString() {
@@ -22,11 +22,11 @@ export class Tetromino {
     }
 
     rotateRight() {
-        return new Tetromino(this.shape, (this.currentOrientation + 1 + this.shape.length) % this.shape.length)
+        return new Tetromino(this.shape, this.currentOrientation + 1)
     }
 
     rotateLeft() {
-        return new Tetromino(this.shape, (this.currentOrientation - 1 + this.shape.length) % this.shape.length)
+        return new Tetromino(this.shape, this.currentOrientation - 1)
     }
 
     static fromString(string, currentOrientation, numberOfOrientations) {
