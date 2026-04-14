@@ -2,6 +2,7 @@ import { RotatingShape } from "./RotatingShape.mjs";
 
 export class Tetromino {
     shape;
+    currentOrientation;
 
     static T_SHAPE = Tetromino.fromString(".T.\nTTT\n...")
 
@@ -28,6 +29,14 @@ export class Tetromino {
     }
 
     static fromString(string) {
-        return new Tetromino(RotatingShape.fromString(string))
+        let shape = RotatingShape.fromString(string)
+        let orientations = [
+            shape,
+            shape.rotateRight(),
+            shape.rotateRight().rotateRight(),
+            shape.rotateLeft()
+        ]
+
+        return new Tetromino(shape, 0)
     }
 }
