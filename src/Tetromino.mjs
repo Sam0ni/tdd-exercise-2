@@ -4,13 +4,13 @@ export class Tetromino {
     shape;
     currentOrientation;
 
-    static T_SHAPE = Tetromino.fromString(".T.\nTTT\n...")
+    static T_SHAPE = Tetromino.fromString(".T.\nTTT\n...", 0, 4)
 
     static I_SHAPE = Tetromino.fromString(`.....
        .....
        IIII.
        .....
-       .....`)
+       .....`, 0, 2)
 
     constructor(shape, currentOrientation) {
         this.shape = shape
@@ -22,22 +22,22 @@ export class Tetromino {
     }
 
     rotateRight() {
-        return new Tetromino(this.shape, (this.currentOrientation + 1 + 4) % 4)
+        return new Tetromino(this.shape, (this.currentOrientation + 1 + this.shape.length) % this.shape.length)
     }
 
     rotateLeft() {
-        return new Tetromino(this.shape, (this.currentOrientation - 1 + 4) % 4)
+        return new Tetromino(this.shape, (this.currentOrientation - 1 + this.shape.length) % this.shape.length)
     }
 
-    static fromString(string) {
+    static fromString(string, currentOrientation, numberOfOrientations) {
         let shape = RotatingShape.fromString(string)
         let orientations = [
             shape,
             shape.rotateRight(),
             shape.rotateRight().rotateRight(),
             shape.rotateLeft()
-        ]
+        ].slice(0, numberOfOrientations)
 
-        return new Tetromino(orientations, 0)
+        return new Tetromino(orientations, currentOrientation)
     }
 }
