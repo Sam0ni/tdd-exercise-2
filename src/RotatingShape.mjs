@@ -1,8 +1,8 @@
-function createBlock(width, height) {
+function createBlock(size) {
     let block = [];
-    for (let h = 0; h < height; ++h) {
+    for (let h = 0; h < size; ++h) {
         block[h] = [];
-        for (let w = 0; w < width; ++w) {
+        for (let w = 0; w < size; ++w) {
             block[h][w] = ".";
         }
     }
@@ -35,10 +35,11 @@ export class RotatingShape {
     }
 
     rotateRight() {
-        let newShape = createBlock(this.#shape[0].length, this.#shape.length)
-        for (let w = this.#shape[0].length - 1; w >= 0; --w) {
-            for (let h = 0; h < this.#shape.length; ++h) {
-                newShape[h][w] = this.#shape[this.#shape.length - 1 - w][h]
+        let size = this.#shape.length
+        let newShape = createBlock(size)
+        for (let w = size - 1; w >= 0; --w) {
+            for (let h = 0; h < size; ++h) {
+                newShape[h][w] = this.#shape[size - 1 - w][h]
             }
         }
         return new RotatingShape(newShape)
