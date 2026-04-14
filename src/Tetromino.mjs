@@ -1,7 +1,7 @@
 import { RotatingShape } from "./RotatingShape.mjs";
 
 export class Tetromino {
-    shape;
+    orientations;
     currentOrientation;
 
     static T_SHAPE = Tetromino.fromString(".T.\nTTT\n...", 0, 4)
@@ -12,21 +12,21 @@ export class Tetromino {
        .....
        .....`, 0, 2)
 
-    constructor(shape, currentOrientation) {
-        this.shape = shape
-        this.currentOrientation = (currentOrientation + shape.length) % shape.length
+    constructor(orientations, currentOrientation) {
+        this.orientations = orientations
+        this.currentOrientation = (currentOrientation + orientations.length) % orientations.length
     }
 
     toString() {
-        return this.shape[this.currentOrientation].toString()
+        return this.orientations[this.currentOrientation].toString()
     }
 
     rotateRight() {
-        return new Tetromino(this.shape, this.currentOrientation + 1)
+        return new Tetromino(this.orientations, this.currentOrientation + 1)
     }
 
     rotateLeft() {
-        return new Tetromino(this.shape, this.currentOrientation - 1)
+        return new Tetromino(this.orientations, this.currentOrientation - 1)
     }
 
     static fromString(string, currentOrientation, numberOfOrientations) {
