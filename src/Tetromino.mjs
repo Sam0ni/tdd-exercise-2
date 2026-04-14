@@ -12,6 +12,10 @@ export class Tetromino {
        .....
        .....`, 0, 2)
 
+    static O_SHAPE = Tetromino.fromString(`.OO
+       .OO
+       ...`, 0, 1)
+
     constructor(orientations, currentOrientation) {
         this.orientations = orientations
         this.currentOrientation = (currentOrientation + orientations.length) % orientations.length
