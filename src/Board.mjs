@@ -38,7 +38,7 @@ export class Board {
     if (typeof block === "string") {
       this.board[0][middle] = block
     } else {
-
+      
     }
   }
 

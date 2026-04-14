@@ -48,4 +48,12 @@ export class RotatingShape {
     rotateLeft() {
         return this.rotateRight().rotateRight().rotateRight()
     }
+
+    height() {
+        return this.#shape.length
+    }
+
+    width() {
+        return this.#shape[0].length
+    }
 }
