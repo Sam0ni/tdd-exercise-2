@@ -1,6 +1,7 @@
 export class Board {
   width;
   height;
+  currentBlock;
 
   constructor(width, height) {
     this.width = width;
