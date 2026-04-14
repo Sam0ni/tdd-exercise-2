@@ -19,4 +19,10 @@ export class RotatingShape {
         }
         return shapeString;
     }
+
+    rotateRight() {
+        let newShape = [[],[],[]]
+        
+        return new RotatingShape(newShape)
+    }
 }
