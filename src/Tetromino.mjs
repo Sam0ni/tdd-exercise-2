@@ -12,20 +12,21 @@ export class Tetromino {
        .....
        .....`)
 
-    constructor(shape) {
+    constructor(shape, currentOrientation) {
         this.shape = shape
+        this.currentOrientation = currentOrientation
     }
 
     toString() {
-        return this.shape.toString()
+        return this.shape[this.currentOrientation].toString()
     }
 
     rotateRight() {
-        return new Tetromino(this.shape.rotateRight())
+        return new Tetromino(this.shape, (this.currentOrientation + 1 + 4) % 4)
     }
 
     rotateLeft() {
-        return new Tetromino(this.shape.rotateLeft())
+        return new Tetromino(this.shape, (this.currentOrientation - 1 + 4) % 4)
     }
 
     static fromString(string) {
@@ -37,6 +38,6 @@ export class Tetromino {
             shape.rotateLeft()
         ]
 
-        return new Tetromino(shape, 0)
+        return new Tetromino(orientations, 0)
     }
 }
