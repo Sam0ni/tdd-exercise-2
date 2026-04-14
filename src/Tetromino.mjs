@@ -1,4 +1,4 @@
-
+import { RotatingShape } from "./RotatingShape.mjs";
 
 export class Tetromino {
     shape;
@@ -11,5 +11,9 @@ export class Tetromino {
 
     toString() {
         return this.shape
+    }
+
+    fromString(string) {
+        return new Tetromino(RotatingShape.fromString(string))
     }
 }
