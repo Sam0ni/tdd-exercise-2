@@ -8,6 +8,18 @@ export class SingleBlock {
     this.row = row;
     this.col = col;
   }
+
+  height() {
+    return 1;
+  }
+
+  width() {
+    return 1;
+  }
+
+  blockAt(h, w) {
+    return this.block;
+  }
 }
 
 
