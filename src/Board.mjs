@@ -141,6 +141,13 @@ export class Board {
     this.falling = false;
   }
 
+  checkCollisions() {
+    let allBlocks = this.currentBlock.nonEmptyBlocks();
+    for (const block of allBlocks) {
+      
+    }
+  }
+
   hasFalling() {
     return this.falling;
   }
