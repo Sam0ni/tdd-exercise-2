@@ -65,7 +65,10 @@ export class BoardPiece {
 
 
 function createArrayOfSize(h, w) {
-  newArr = []
+  newArr = new Array(h)
+  for (let height = 0; height < h; ++height) {
+    newArr[height] = new Array(w).fill(".")
+  }
 }
 
 
