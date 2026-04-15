@@ -80,7 +80,7 @@ export class Board {
     }
   }
 
-  toString() {
+  toString2() {
     let board = "";
     for (let h = 0; h < this.height; ++h) {
       for (let w = 0; w < this.width; ++w) {
@@ -91,7 +91,7 @@ export class Board {
     return board;
   }
 
-  toString2() {
+  toString() {
     let board = [];
     for (let h = 0; h < this.height; ++h) {
       board[h] = []
@@ -122,17 +122,10 @@ export class Board {
     this.falling = true;
     let middle = Math.floor(this.width/2);
     if (typeof block === "string") {
-      this.board[0][middle] = block
       this.currentBlock = new SingleBlock(block, 0, middle)
     } else {
       let currentBlockMiddle = Math.floor(block.width()/2);
       this.currentBlock = new BoardPiece(block, 0, middle-1-currentBlockMiddle)
-      middle -= 1
-      for (let h = 0; h < this.currentBlock.height(); ++h) {
-        for (let w = middle-currentBlockMiddle; w < middle-currentBlockMiddle+this.currentBlock.width(); ++w) {
-          this.board[h][w] = this.currentBlock.blockAt(h, w+currentBlockMiddle-middle)
-        }
-      }
     }
   }
 
