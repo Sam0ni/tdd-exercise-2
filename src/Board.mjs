@@ -12,6 +12,10 @@ export class BoardPiece {
   width() {
     return this.tetromino.width()
   }
+
+  blockAt(h, w) {
+    return this.tetromino.blockAt(h, w)
+  }
 }
 
 
