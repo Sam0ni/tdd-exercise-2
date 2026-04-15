@@ -1,8 +1,12 @@
 export class BoardPiece {
   tetromino;
+  row;
+  col;
 
-  constructor(tetromino) {
+  constructor(tetromino, row, col) {
     this.tetromino = tetromino;
+    this.row = row;
+    this.col = col;
   }
 
   height() {
@@ -19,8 +23,8 @@ export class BoardPiece {
 
   nonEmptyBlocks() {
     let blocks = [];
-    for (h = 0; h < this.height(); ++h) {
-      for (w = 0; w < this.width(); ++w) {
+    for (let h = 0; h < this.height(); ++h) {
+      for (let w = 0; w < this.width(); ++w) {
         if (this.blockAt(h, w) != ".") {
           blocks.push([h, w])
         }
