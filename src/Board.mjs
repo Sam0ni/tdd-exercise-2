@@ -1,3 +1,10 @@
+export class SingleBlock {
+  block;
+  row;
+  col;
+}
+
+
 export class BoardPiece {
   tetromino;
   row;
