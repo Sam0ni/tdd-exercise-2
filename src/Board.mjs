@@ -146,7 +146,9 @@ export class Board {
   }
 
   finishFalling() {
-
+    for (const pos of this.currentBlock.nonEmptyBlocks()) {
+      this.board[pos[0] + this.currentBlock.row][pos[1] + this.currentBlock.col] = this.currentBlock.blockAt(pos[0], pos[1])
+    }
   }
 
   hasFalling() {
