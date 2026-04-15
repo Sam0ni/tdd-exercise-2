@@ -133,6 +133,10 @@ export class Board {
     this.currentFallingHeight += 1;
   }
 
+  tick2() {
+    
+  }
+
   hasFalling() {
     return this.falling;
   }
