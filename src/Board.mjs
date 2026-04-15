@@ -64,6 +64,11 @@ export class BoardPiece {
 }
 
 
+function createArrayOfSize(h, w) {
+  newArr = []
+}
+
+
 
 export class Board {
   width;
@@ -84,7 +89,6 @@ export class Board {
       }
     }
   }
-
 
 
   toString() {
