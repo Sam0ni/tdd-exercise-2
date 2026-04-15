@@ -2,6 +2,12 @@ export class SingleBlock {
   block;
   row;
   col;
+
+  constructor(block, row, col) {
+    this.block = block;
+    this.row = row;
+    this.col = col;
+  }
 }
 
 
