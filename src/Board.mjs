@@ -127,7 +127,8 @@ export class Board {
   }
 
   tick() {
-    if (this.currentBlock.row + 1 == this.height || this.checkCollisions()) {
+    if (!this.currentBlock) return;
+    if (this.checkCollisions()) {
       this.finishFalling()
       return;
     }
@@ -139,12 +140,13 @@ export class Board {
       this.board[pos[0] + this.currentBlock.row][pos[1] + this.currentBlock.col] = this.currentBlock.blockAt(pos[0], pos[1])
     }
     this.falling = false;
+    this.currentBlock = null
   }
 
   checkCollisions() {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
     for (const block of allBlocks) {
-      if (this.board[block[0] + this.currentBlock.col + 1][block[1] + this.currentBlock.row] != ".") {
+      if ((block[0] + this.currentBlock.row + 1) === this.height || this.board[block[0] + this.currentBlock.row + 1][block[1] + this.currentBlock.col] != ".") {
         return true
       }
     }
