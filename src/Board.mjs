@@ -134,6 +134,10 @@ export class Board {
   }
 
   tick() {
+    if (this.currentBlock.row + 1 == this.height) {
+      this.falling = false;
+      return;
+    }
     this.currentBlock.row += 1;
   }
 
