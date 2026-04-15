@@ -74,7 +74,11 @@ export class Board {
         board[h][w] = this.board[h][w];
       }
     }
-    
+    for (let h = 0; h < this.currentBlock.height(); ++h) {
+      for (let w = 0; w < this.currentBlock.width(); ++w) {
+        board[this.currentBlock.row+h][this.currentBlock.col+w] = this.currentBlock.blockAt(h, w);
+      }
+    }
   }
 
   drop(block) {
