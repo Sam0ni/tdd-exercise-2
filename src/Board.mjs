@@ -1,3 +1,13 @@
+export class BoardPiece {
+  tetromino;
+
+  constructor(tetromino) {
+    this.tetromino = tetromino;
+  }
+}
+
+
+
 export class Board {
   width;
   height;
