@@ -60,8 +60,8 @@ export class Board {
     if (typeof block === "string") {
       this.board[0][middle] = block
     } else {
-      this.currentBlock = block
-      let currentBlockMiddle = Math.floor(block.width()/2);
+      this.currentBlock = new BoardPiece(block)
+      let currentBlockMiddle = Math.floor(this.currentBlock.width()/2);
       middle -= 1
       for (let h = 0; h < block.height(); ++h) {
         for (let w = middle-currentBlockMiddle; w < middle-currentBlockMiddle+block.width(); ++w) {
