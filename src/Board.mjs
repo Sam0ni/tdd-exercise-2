@@ -121,7 +121,7 @@ export class Board {
     }
   }
 
-  tick() {
+  tick2() {
     let middle = Math.floor(this.width/2);
     if (this.currentFallingHeight + 1 == this.height || this.board[this.currentFallingHeight + 1][middle] != ".") {
       this.falling = false;
@@ -133,8 +133,8 @@ export class Board {
     this.currentFallingHeight += 1;
   }
 
-  tick2() {
-    
+  tick() {
+    this.currentBlock.row += 1;
   }
 
   hasFalling() {
