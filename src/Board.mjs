@@ -69,11 +69,12 @@ export class Board {
   width;
   height;
   currentBlock;
+  falling;
+  board;
 
   constructor(width, height) {
     this.width = width;
     this.height = height;
-    this.currentFallingHeight = 0;
     this.falling = false;
     this.board = [];
     for (let h = 0; h < this.height; ++h) {
@@ -114,7 +115,6 @@ export class Board {
     if (this.falling) {
       throw new Error("already falling");
     }
-    this.currentFallingHeight = 0;
     this.falling = true;
     let middle = Math.floor((this.width-1)/2);
     if (typeof block === "string") {
