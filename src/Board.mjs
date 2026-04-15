@@ -123,6 +123,7 @@ export class Board {
     let middle = Math.floor(this.width/2);
     if (typeof block === "string") {
       this.board[0][middle] = block
+      this.currentBlock = new SingleBlock(block, 0, middle)
     } else {
       let currentBlockMiddle = Math.floor(block.width()/2);
       this.currentBlock = new BoardPiece(block, 0, middle-1-currentBlockMiddle)
