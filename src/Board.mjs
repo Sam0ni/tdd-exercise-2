@@ -20,6 +20,10 @@ export class SingleBlock {
   blockAt(h, w) {
     return this.block;
   }
+
+  nonEmptyBlocks() {
+    return [0, 0]
+  }
 }
 
 
@@ -142,7 +146,7 @@ export class Board {
   }
 
   finishFalling() {
-    
+
   }
 
   hasFalling() {
