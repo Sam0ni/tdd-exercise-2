@@ -144,8 +144,11 @@ export class Board {
   checkCollisions() {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
     for (const block of allBlocks) {
-      
+      if (this.board[block[0] + this.currentBlock.col + 1][block[1] + this.currentBlock.row] != ".") {
+        return True
+      }
     }
+    return False
   }
 
   hasFalling() {
