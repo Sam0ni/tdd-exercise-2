@@ -16,6 +16,18 @@ export class BoardPiece {
   blockAt(h, w) {
     return this.tetromino.blockAt(h, w)
   }
+
+  nonEmptyBlocks() {
+    let blocks = [];
+    for (h = 0; h < this.height(); ++h) {
+      for (w = 0; w < this.width(); ++w) {
+        if (this.blockAt(h, w) != ".") {
+          blocks.push([h, w])
+        }
+      }
+    }
+    return blocks
+  }
 }
 
 
