@@ -65,10 +65,11 @@ export class BoardPiece {
 
 
 function createArrayOfSize(h, w) {
-  newArr = new Array(h)
+  let newArr = new Array(h)
   for (let height = 0; height < h; ++height) {
     newArr[height] = new Array(w).fill(".")
   }
+  return newArr;
 }
 
 
@@ -84,13 +85,7 @@ export class Board {
     this.width = width;
     this.height = height;
     this.falling = false;
-    this.board = [];
-    for (let h = 0; h < this.height; ++h) {
-      this.board[h] = []
-      for (let w = 0; w < this.width; ++w) {
-        this.board[h][w] = "."
-      }
-    }
+    this.board = createArrayOfSize(height, width);
   }
 
 
