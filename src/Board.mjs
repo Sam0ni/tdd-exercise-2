@@ -22,7 +22,7 @@ export class SingleBlock {
   }
 
   nonEmptyBlocks() {
-    return [0, 0]
+    return [[0, 0]]
   }
 }
 
@@ -140,6 +140,7 @@ export class Board {
   tick() {
     if (this.currentBlock.row + 1 == this.height) {
       this.falling = false;
+      this.finishFalling()
       return;
     }
     this.currentBlock.row += 1;
