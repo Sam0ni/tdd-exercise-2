@@ -63,9 +63,9 @@ export class Board {
       this.currentBlock = new BoardPiece(block)
       let currentBlockMiddle = Math.floor(this.currentBlock.width()/2);
       middle -= 1
-      for (let h = 0; h < block.height(); ++h) {
-        for (let w = middle-currentBlockMiddle; w < middle-currentBlockMiddle+block.width(); ++w) {
-          this.board[h][w] = block.blockAt(h, w+currentBlockMiddle-middle)
+      for (let h = 0; h < this.currentBlock.height(); ++h) {
+        for (let w = middle-currentBlockMiddle; w < middle-currentBlockMiddle+this.currentBlock.width(); ++w) {
+          this.board[h][w] = this.currentBlock.blockAt(h, w+currentBlockMiddle-middle)
         }
       }
     }
