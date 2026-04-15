@@ -4,6 +4,14 @@ export class BoardPiece {
   constructor(tetromino) {
     this.tetromino = tetromino;
   }
+
+  height() {
+    return this.tetromino.height()
+  }
+
+  width() {
+    return this.tetromino.width()
+  }
 }
 
 
