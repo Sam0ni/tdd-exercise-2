@@ -99,11 +99,12 @@ export class Board {
         board[h][w] = this.board[h][w];
       }
     }
+    if (this.currentBlock) {
     for (let h = 0; h < this.currentBlock.height(); ++h) {
       for (let w = 0; w < this.currentBlock.width(); ++w) {
         board[this.currentBlock.row+h][this.currentBlock.col+w] = this.currentBlock.blockAt(h, w);
       }
-    }
+    }}
     let boardString = "";
     for (let h = 0; h < this.height; ++h) {
       for (let w = 0; w < this.width; ++w) {
