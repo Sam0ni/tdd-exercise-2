@@ -127,7 +127,7 @@ export class Board {
   }
 
   tick() {
-    if (this.currentBlock.row + 1 == this.height) {
+    if (this.currentBlock.row + 1 == this.height || this.checkCollisions()) {
       this.finishFalling()
       return;
     }
@@ -145,10 +145,10 @@ export class Board {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
     for (const block of allBlocks) {
       if (this.board[block[0] + this.currentBlock.col + 1][block[1] + this.currentBlock.row] != ".") {
-        return True
+        return true
       }
     }
-    return False
+    return false
   }
 
   hasFalling() {
