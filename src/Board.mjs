@@ -69,11 +69,12 @@ export class Board {
   toString2() {
     let board = [];
     for (let h = 0; h < this.height; ++h) {
-      this.board[h] = []
+      board[h] = []
       for (let w = 0; w < this.width; ++w) {
-        this.board[h][w] = "."
+        board[h][w] = this.board[h][w];
       }
     }
+    
   }
 
   drop(block) {
