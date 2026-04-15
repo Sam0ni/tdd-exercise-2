@@ -125,21 +125,8 @@ export class Board {
     }
   }
 
-  tick2() {
-    let middle = Math.floor(this.width/2);
-    if (this.currentFallingHeight + 1 == this.height || this.board[this.currentFallingHeight + 1][middle] != ".") {
-      this.falling = false;
-      return;
-    }
-    let fallingBlock = this.board[this.currentFallingHeight][middle];
-    this.board[this.currentFallingHeight + 1][middle] = fallingBlock;
-    this.board[this.currentFallingHeight][middle] = ".";
-    this.currentFallingHeight += 1;
-  }
-
   tick() {
     if (this.currentBlock.row + 1 == this.height) {
-      this.falling = false;
       this.finishFalling()
       return;
     }
@@ -150,6 +137,7 @@ export class Board {
     for (const pos of this.currentBlock.nonEmptyBlocks()) {
       this.board[pos[0] + this.currentBlock.row][pos[1] + this.currentBlock.col] = this.currentBlock.blockAt(pos[0], pos[1])
     }
+    this.falling = false;
   }
 
   hasFalling() {
