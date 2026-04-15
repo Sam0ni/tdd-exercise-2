@@ -141,6 +141,10 @@ export class Board {
     this.currentBlock.row += 1;
   }
 
+  finishFalling() {
+    
+  }
+
   hasFalling() {
     return this.falling;
   }
