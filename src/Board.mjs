@@ -52,13 +52,11 @@ export class BoardPiece {
 
   nonEmptyBlocks() {
     let blocks = [];
-    for (let h = 0; h < this.height(); ++h) {
-      for (let w = 0; w < this.width(); ++w) {
-        if (this.blockAt(h, w) != ".") {
+    goThroughArray(this.height(), this.width(), (h, w) => {
+      if (this.blockAt(h, w) != ".") {
           blocks.push([h, w])
         }
-      }
-    }
+    })
     return blocks
   }
 }
@@ -72,7 +70,13 @@ function createArrayOfSize(h, w) {
   return newArr;
 }
 
-
+function goThroughArray(height, width, func) {
+  for (let h = 0; h < height; ++h) {
+      for (let w = 0; w < width; ++w) {
+        func(h, w)
+      }
+    }
+}
 
 
 export class Board {
