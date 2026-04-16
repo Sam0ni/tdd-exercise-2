@@ -169,12 +169,7 @@ export class Board {
 
   move(vertical, horizontal) {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
-    for (const block of allBlocks) {
-      let x = block[1] + this.currentBlock.col + horizontal
-      if (x < 0 || x === this.width) {
-        return
-      }
-    }
+    if (this.checkCollisions2(vertical, horizontal)) return;
     this.currentBlock.row += vertical;
     this.currentBlock.col += horizontal;
   }
