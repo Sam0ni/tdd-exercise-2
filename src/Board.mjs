@@ -155,6 +155,17 @@ export class Board {
     return false
   }
 
+  checkBorders2(vertical, horizontal) {
+    this.checkCollisions(vertical, horizontal, (h, v, block) => {
+      let x = block[1] + this.currentBlock.col + h
+      let y = block[0] + this.currentBlock.row + v
+      if (y === this.height || x === this.width || x < 0) {
+        return true
+      }
+      return false
+    })
+  }
+
   checkCollisionToOtherBlocks(vertical, horizontal) {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
     for (const block of allBlocks) {
