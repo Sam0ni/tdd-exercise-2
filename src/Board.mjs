@@ -74,6 +74,7 @@ function createArrayOfSize(h, w) {
 
 
 
+
 export class Board {
   width;
   height;
