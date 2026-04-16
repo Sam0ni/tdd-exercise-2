@@ -118,7 +118,7 @@ export class Board {
 
   tick() {
     if (!this.currentBlock) return;
-    if (this.checkCollisions()) {
+    if (this.checkBorders(1, 0) || this.checkCollisionToOtherBlocks(1, 0)) {
       this.finishFalling()
       return;
     }
