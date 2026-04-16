@@ -144,7 +144,7 @@ export class Board {
   }
 
   moveLeft() {
-    
+    this.currentBlock.col -= 1;
   }
 
   hasFalling() {
