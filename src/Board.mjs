@@ -144,11 +144,11 @@ export class Board {
   }
 
   moveLeft() {
-    this.currentBlock.col -= 1;
+    this.move(0, -1)
   }
 
   moveRight() {
-    this.currentBlock.col += 1;
+    this.move(0, 1)
   }
 
   moveDown() {
