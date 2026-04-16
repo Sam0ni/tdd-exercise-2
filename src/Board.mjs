@@ -1,4 +1,4 @@
-export class SingleBlock {
+export class SingleBlock1 {
   block;
   row;
   col;
@@ -26,7 +26,7 @@ export class SingleBlock {
   }
 }
 
-export class SingleBlock2 {
+export class SingleBlock {
   block;
 
   constructor(block) {
@@ -137,7 +137,7 @@ export class Board {
       throw new Error("already falling");
     }
     if (typeof block === "string") {
-      block = new SingleBlock2(block)
+      block = new SingleBlock(block)
     }
     this.falling = true;
     let middle = Math.floor((this.width-1)/2);
