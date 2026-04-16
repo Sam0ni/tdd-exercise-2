@@ -3,6 +3,12 @@ import { expect } from "chai";
 import { Board } from "../src/Board.mjs";
 import { Tetromino } from "../src/Tetromino.mjs";
 
+function moveManyTimes(moveFunc, times) {
+  for (let i = 0; i < times; i++) {
+    moveFunc();
+  }
+}
+
 describe("Moving tetrominoes", () => {
   let board;
   beforeEach(() => {
@@ -45,6 +51,20 @@ describe("Moving tetrominoes", () => {
       `..........
        ....T.....
        ...TTT....
+       ..........
+       ..........
+       ..........`
+    );
+  });
+
+  test("it cannot be moved left beyond the board", () => {
+    board.drop(Tetromino.T_SHAPE);
+    moveManyTimes(board.moveLeft, 4)
+
+    expect(board.toString()).to.equalShape(
+      `.T........
+       TTT.......
+       ..........
        ..........
        ..........
        ..........`
