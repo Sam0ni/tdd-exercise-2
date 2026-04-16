@@ -156,7 +156,7 @@ export class Board {
 
   checkCollisionToOtherBlocks(vertical, horizontal) {
     return this.checkCollisions(vertical, horizontal, (h, v, block) => {
-      if (this.board[block[0] + this.currentBlock.row + vertical][block[1] + this.currentBlock.col + horizontal] != ".") {
+      if (this.board[block[0] + this.currentBlock.row + v][block[1] + this.currentBlock.col + h] != ".") {
         return true
       }
       return false
