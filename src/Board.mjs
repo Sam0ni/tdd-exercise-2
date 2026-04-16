@@ -27,7 +27,11 @@ export class SingleBlock {
 }
 
 export class SingleBlock2 {
-  
+  block;
+
+  constructor(block) {
+    this.block = block
+  }
 }
 
 
