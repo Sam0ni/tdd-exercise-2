@@ -140,9 +140,8 @@ export class Board {
       block = new SingleBlock(block)
     }
     this.falling = true;
-    let middle = Math.floor((this.width-1)/2);
-    let currentBlockMiddle = Math.floor(block.width()/2);
-    this.currentBlock = new BoardPiece(block, 0, middle-currentBlockMiddle)
+    let middle = Math.floor((this.width-block.width())/2)
+    this.currentBlock = new BoardPiece(block, 0, middle)
     
   }
 
