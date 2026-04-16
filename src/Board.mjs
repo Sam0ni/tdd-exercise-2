@@ -141,12 +141,9 @@ export class Board {
     }
     this.falling = true;
     let middle = Math.floor((this.width-1)/2);
-    if (typeof block === "string") {
-      this.currentBlock = new SingleBlock(block, 0, middle)
-    } else {
-      let currentBlockMiddle = Math.floor(block.width()/2);
-      this.currentBlock = new BoardPiece(block, 0, middle-currentBlockMiddle)
-    }
+    let currentBlockMiddle = Math.floor(block.width()/2);
+    this.currentBlock = new BoardPiece(block, 0, middle-currentBlockMiddle)
+    
   }
 
   tick() {
