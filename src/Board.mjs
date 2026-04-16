@@ -136,6 +136,9 @@ export class Board {
     if (this.falling) {
       throw new Error("already falling");
     }
+    if (typeof block === "string") {
+      block = new SingleBlock2(block)
+    }
     this.falling = true;
     let middle = Math.floor((this.width-1)/2);
     if (typeof block === "string") {
