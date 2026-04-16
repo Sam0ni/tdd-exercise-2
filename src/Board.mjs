@@ -155,6 +155,18 @@ export class Board {
     return false
   }
 
+  checkCollisionToOtherBlocks(vertical, horizontal) {
+    let allBlocks = this.currentBlock.nonEmptyBlocks();
+    for (const block of allBlocks) {
+      let x = block[1] + this.currentBlock.col + horizontal
+      let y = block[0] + this.currentBlock.row + vertical
+      if (y === this.height || x === this.width || x < 0) {
+        return true
+      }
+    }
+    return false
+  }
+
   moveLeft() {
     this.move(0, -1)
   }
