@@ -32,6 +32,18 @@ export class SingleBlock2 {
   constructor(block) {
     this.block = block
   }
+
+  height() {
+    return 1;
+  }
+
+  width() {
+    return 1;
+  }
+
+  blockAt(h, w) {
+    return this.block;
+  }
 }
 
 
