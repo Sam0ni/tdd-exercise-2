@@ -156,6 +156,12 @@ export class Board {
   }
 
   move(vertical, horizontal) {
+    let allBlocks = this.currentBlock.nonEmptyBlocks();
+    for (const block of allBlocks) {
+      if ((block[1] + this.currentBlock.col + horizontal) < 0) {
+        return
+      }
+    }
     this.currentBlock.row += vertical;
     this.currentBlock.col += horizontal;
   }

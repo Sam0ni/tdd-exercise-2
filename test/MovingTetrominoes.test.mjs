@@ -59,7 +59,7 @@ describe("Moving tetrominoes", () => {
 
   test("it cannot be moved left beyond the board", () => {
     board.drop(Tetromino.T_SHAPE);
-    moveManyTimes(board.moveLeft, 4)
+    moveManyTimes(() => board.moveLeft(), 4)
 
     expect(board.toString()).to.equalShape(
       `.T........
