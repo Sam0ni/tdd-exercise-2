@@ -152,7 +152,12 @@ export class Board {
   }
 
   moveDown() {
-    this.currentBlock.row += 1;
+    this.move(1, 0)
+  }
+
+  move(vertical, horizontal) {
+    this.currentBlock.row += vertical;
+    this.currentBlock.col += horizontal;
   }
 
   hasFalling() {
