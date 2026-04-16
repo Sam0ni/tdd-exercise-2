@@ -155,13 +155,12 @@ export class Board {
   }
 
   checkCollisionToOtherBlocks(vertical, horizontal) {
-    let allBlocks = this.currentBlock.nonEmptyBlocks();
-    for (const block of allBlocks) {
+    return this.checkCollisions(vertical, horizontal, (h, v, block) => {
       if (this.board[block[0] + this.currentBlock.row + vertical][block[1] + this.currentBlock.col + horizontal] != ".") {
         return true
       }
-    }
-    return false
+      return false
+    })
   }
 
   moveLeft() {
