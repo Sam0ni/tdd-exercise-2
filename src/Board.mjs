@@ -118,7 +118,7 @@ export class Board {
 
   tick() {
     if (!this.currentBlock) return;
-    if (this.checkBorders(1, 0) || this.checkCollisionToOtherBlocks(1, 0)) {
+    if (this.checkBorders2(1, 0) || this.checkCollisionToOtherBlocks(1, 0)) {
       this.finishFalling()
       return;
     }
@@ -156,7 +156,7 @@ export class Board {
   }
 
   checkBorders2(vertical, horizontal) {
-    this.checkCollisions(vertical, horizontal, (h, v, block) => {
+    return this.checkCollisions(vertical, horizontal, (h, v, block) => {
       let x = block[1] + this.currentBlock.col + h
       let y = block[0] + this.currentBlock.row + v
       if (y === this.height || x === this.width || x < 0) {
