@@ -105,12 +105,10 @@ export class Board {
       })
     }
     let boardString = "";
-    for (let h = 0; h < this.height; ++h) {
-      for (let w = 0; w < this.width; ++w) {
-        boardString += board[h][w];
-      }
-      boardString += "\n";
-    }
+    goThroughArray(this.height, this.width, (h,w) => {
+      boardString += board[h][w];
+      if (w === this.width-1) boardString += "\n";
+    })
     return boardString;
   }
 
