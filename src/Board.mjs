@@ -1,31 +1,3 @@
-export class SingleBlock1 {
-  block;
-  row;
-  col;
-
-  constructor(block, row, col) {
-    this.block = block;
-    this.row = row;
-    this.col = col;
-  }
-
-  height() {
-    return 1;
-  }
-
-  width() {
-    return 1;
-  }
-
-  blockAt(h, w) {
-    return this.block;
-  }
-
-  nonEmptyBlocks() {
-    return [[0, 0]]
-  }
-}
-
 export class SingleBlock {
   block;
 
@@ -142,7 +114,6 @@ export class Board {
     this.falling = true;
     let middle = Math.floor((this.width-block.width())/2)
     this.currentBlock = new BoardPiece(block, 0, middle)
-    
   }
 
   tick() {
