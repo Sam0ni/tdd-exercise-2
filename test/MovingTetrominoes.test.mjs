@@ -84,4 +84,18 @@ describe("Moving tetrominoes", () => {
        ..........`
     );
   });
+
+  test("a falling tetromino can be moved down", () => {
+    board.drop(Tetromino.T_SHAPE);
+    moveManyTimes(() => board.moveDown(), 5)
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ....T.....
+       ...TTT....
+       ..........
+       ..........
+       ..........`
+    );
+  });
 });
