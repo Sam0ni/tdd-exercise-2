@@ -96,11 +96,9 @@ export class Board {
 
   toString() {
     let board = createArrayOfSize(this.height, this.width);
-    for (let h = 0; h < this.height; ++h) {
-      for (let w = 0; w < this.width; ++w) {
-        board[h][w] = this.board[h][w];
-      }
-    }
+    goThroughArray(this.height, this.width, (h, w) => {
+      board[h][w] = this.board[h][w];
+    })
     if (this.currentBlock) {
     for (let h = 0; h < this.currentBlock.height(); ++h) {
       for (let w = 0; w < this.currentBlock.width(); ++w) {
