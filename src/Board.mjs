@@ -26,6 +26,10 @@ export class SingleBlock {
   }
 }
 
+export class SingleBlock2 {
+  
+}
+
 
 export class BoardPiece {
   tetromino;
