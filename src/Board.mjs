@@ -117,7 +117,7 @@ export class Board {
   }
 
   tick() {
-    if (!this.currentBlock) return;
+    if (!this.falling) return;
     if (this.checkBorders(1, 0) || this.checkCollisionToOtherBlocks(1, 0)) {
       this.finishFalling()
       return;
@@ -182,6 +182,7 @@ export class Board {
     if (this.checkBorders(vertical, horizontal)) return false;
     this.currentBlock.row += vertical;
     this.currentBlock.col += horizontal;
+    return true
   }
 
   hasFalling() {
