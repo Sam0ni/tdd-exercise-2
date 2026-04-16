@@ -133,10 +133,10 @@ export class Board {
     this.currentBlock = null
   }
 
-  checkCollisions() {
+  checkCollisions(vertical, horizontal, check) {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
     for (const block of allBlocks) {
-      if ((block[0] + this.currentBlock.row + 1) === this.height || this.board[block[0] + this.currentBlock.row + 1][block[1] + this.currentBlock.col] != ".") {
+      if (check(horizontal, vertical, block)) {
         return true
       }
     }
