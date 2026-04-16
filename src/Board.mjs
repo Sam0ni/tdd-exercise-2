@@ -172,14 +172,18 @@ export class Board {
   }
 
   moveDown() {
-    if (!this.falling) return;
-    if (!this.move(1, 0)) {
+    if (this.currentBlock === null) return;
+    if (this.checkBorders(1, 0)) {
       this.finishFalling()
+      return
     }
+    this.currentBlock.row += 1;
   }
 
   move(vertical, horizontal) {
-    if (this.checkBorders(vertical, horizontal)) return false;
+    if (this.checkBorders(vertical, horizontal || this.checkCollisionToOtherBlocks(vertical, horizontal))) {
+      return false
+    };
     this.currentBlock.row += vertical;
     this.currentBlock.col += horizontal;
     return true
