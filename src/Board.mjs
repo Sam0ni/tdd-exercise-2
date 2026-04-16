@@ -143,6 +143,10 @@ export class Board {
     return false
   }
 
+  moveLeft() {
+    
+  }
+
   hasFalling() {
     return this.falling;
   }
