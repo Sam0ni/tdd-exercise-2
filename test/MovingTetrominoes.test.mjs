@@ -70,4 +70,18 @@ describe("Moving tetrominoes", () => {
        ..........`
     );
   });
+
+  test("it cannot be moved right beyond the board", () => {
+    board.drop(Tetromino.T_SHAPE);
+    moveManyTimes(() => board.moveRight(), 5)
+
+    expect(board.toString()).to.equalShape(
+      `........T.
+       .......TTT
+       ..........
+       ..........
+       ..........
+       ..........`
+    );
+  });
 });
