@@ -143,7 +143,7 @@ export class Board {
     return false
   }
 
-  checkCollisions2(vertical, horizontal) {
+  checkBorders(vertical, horizontal) {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
     for (const block of allBlocks) {
       let x = block[1] + this.currentBlock.col + horizontal
@@ -158,9 +158,7 @@ export class Board {
   checkCollisionToOtherBlocks(vertical, horizontal) {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
     for (const block of allBlocks) {
-      let x = block[1] + this.currentBlock.col + horizontal
-      let y = block[0] + this.currentBlock.row + vertical
-      if (y === this.height || x === this.width || x < 0) {
+      if (this.board[block[0] + this.currentBlock.row + vertical][block[1] + this.currentBlock.col + horizontal] != ".") {
         return true
       }
     }
@@ -181,7 +179,7 @@ export class Board {
 
   move(vertical, horizontal) {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
-    if (this.checkCollisions2(vertical, horizontal)) return;
+    if (this.checkBorders(vertical, horizontal)) return;
     this.currentBlock.row += vertical;
     this.currentBlock.col += horizontal;
   }
