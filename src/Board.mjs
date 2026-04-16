@@ -143,6 +143,16 @@ export class Board {
     return false
   }
 
+  checkCollisions2() {
+    let allBlocks = this.currentBlock.nonEmptyBlocks();
+    for (const block of allBlocks) {
+      if ((block[0] + this.currentBlock.row + 1) === this.height || this.board[block[0] + this.currentBlock.row + 1][block[1] + this.currentBlock.col] != ".") {
+        return true
+      }
+    }
+    return false
+  }
+
   moveLeft() {
     this.move(0, -1)
   }
