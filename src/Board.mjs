@@ -142,7 +142,7 @@ export class Board {
   }
 
   checkCollisions(shape, vertical, horizontal, check) {
-    let allBlocks = this.currentBlock.nonEmptyBlocks();
+    let allBlocks = shape.nonEmptyBlocks();
     for (const block of allBlocks) {
       if (check(horizontal, vertical, block)) {
         return true
@@ -196,13 +196,12 @@ export class Board {
   }
 
   checkRotatingCollisions(rotated) {
-    let allBlocks = rotated.nonEmptyBlocks();
-    for (const block of allBlocks) {
-      if (this.board[block[0] + this.currentBlock.row][block[1] + this.currentBlock.col] != ".") {
+    return this.checkCollisions(rotated, 0, 0, (h, v, block) => {
+      if (this.board[block[0] + rotated.row][block[1] + rotated.col] != ".") {
         return true
       }
-    }
-    return false
+      return false
+    })
   }
 
   rotateRight() {
