@@ -119,4 +119,24 @@ describe("Moving tetrominoes", () => {
 
     expect(board.hasFalling(), "the tetromino shouldn't stop moving").to.be.true;
   });
+
+  test("it cannot be moved right through other blocks", () => {
+    board.drop(Tetromino.T_SHAPE);
+    moveManyTimes(() => board.moveDown(), 5)
+    board.drop(Tetromino.T_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 3)
+    moveManyTimes(() => board.moveDown(), 4)
+    board.moveRight()
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       ..........
+       ..........
+       .T..T.....
+       TTTTTT....`
+    );
+
+    expect(board.hasFalling(), "the tetromino shouldn't stop moving").to.be.true;
+  });
 });
