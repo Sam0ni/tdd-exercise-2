@@ -1,0 +1,31 @@
+import { beforeEach, describe, test } from "vitest";
+import { expect } from "chai";
+import { Board } from "../src/Board.mjs";
+import { Tetromino } from "../src/Tetromino.mjs";
+
+function moveManyTimes(moveFunc, times) {
+  for (let i = 0; i < times; i++) {
+    moveFunc();
+  }
+}
+
+describe("Rotating falling tetrominoes", () => {
+  let board;
+  beforeEach(() => {
+    board = new Board(10, 6);
+  });
+
+  test("a falling tetromino can be rotated right", () => {
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateRight()
+
+    expect(board.toString()).to.equalShape(
+      `....T.....
+       ....TT....
+       ....T.....
+       ..........
+       ..........
+       ..........`
+    );
+  });
+});
