@@ -42,6 +42,10 @@ export class BoardPiece {
     return this.tetromino.blockAt(h, w)
   }
 
+  rotateRight() {
+    this.tetromino = this.tetromino.rotateRight() 
+  }
+
   nonEmptyBlocks() {
     let blocks = [];
     goThroughArray(this.height(), this.width(), (h, w) => {
@@ -185,6 +189,10 @@ export class Board {
     this.currentBlock.row += vertical;
     this.currentBlock.col += horizontal;
     return true
+  }
+
+  rotateRight() {
+    this.currentBlock.rotateRight()
   }
 
   hasFalling() {
