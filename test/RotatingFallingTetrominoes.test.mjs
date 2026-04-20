@@ -43,5 +43,32 @@ describe("Rotating falling tetrominoes", () => {
     );
   });
 
+  test("a falling tetromino cannot be rotated if no room", () => {
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateLeft()
+    board.moveLeft()
+    moveManyTimes(() => board.moveDown(), 4)
+
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateRight()
+    board.moveRight()
+    board.moveRight()
+    moveManyTimes(() => board.moveDown(), 4)
+
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateRight()
+    moveManyTimes(() => board.moveDown(), 3)
+    board.rotateLeft()
+
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       ..........
+       ...TT.T...
+       ..TTTTTT..
+       ...TT.T...`
+    );
+  });
 
 });
