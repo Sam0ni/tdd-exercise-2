@@ -126,7 +126,7 @@ export class Board {
 
   tick() {
     if (!this.falling) return;
-    if (this.checkBorders(1, 0) || this.checkCollisionToOtherBlocks(1, 0, this.currentBlock)) {
+    if (this.checkBorders(1, 0, this.currentBlock) || this.checkCollisionToOtherBlocks(1, 0, this.currentBlock)) {
       this.finishFalling()
       return;
     }
@@ -151,10 +151,10 @@ export class Board {
     return false
   }
 
-  checkBorders(vertical, horizontal) {
-    return this.checkCollisions(this.currentBlock, vertical, horizontal, (h, v, block) => {
-      let x = block[1] + this.currentBlock.col + h
-      let y = block[0] + this.currentBlock.row + v
+  checkBorders(vertical, horizontal, shape) {
+    return this.checkCollisions(shape, vertical, horizontal, (h, v, block) => {
+      let x = block[1] + shape.col + h
+      let y = block[0] + shape.row + v
       if (y === this.height || x === this.width || x < 0) {
         return true
       }
@@ -164,7 +164,7 @@ export class Board {
 
   checkCollisionToOtherBlocks(vertical, horizontal, shape) {
     return this.checkCollisions(shape, vertical, horizontal, (h, v, block) => {
-      if (this.board[block[0] + this.currentBlock.row + v][block[1] + this.currentBlock.col + h] != ".") {
+      if (this.board[block[0] + shape.row + v][block[1] + shape.col + h] != ".") {
         return true
       }
       return false
@@ -189,7 +189,7 @@ export class Board {
   }
 
   move(vertical, horizontal) {
-    if (this.checkBorders(vertical, horizontal) || this.checkCollisionToOtherBlocks(vertical, horizontal, this.currentBlock)) {
+    if (this.checkBorders(vertical, horizontal, this.currentBlock) || this.checkCollisionToOtherBlocks(vertical, horizontal, this.currentBlock)) {
       return false
     };
     this.currentBlock.row += vertical;
@@ -199,7 +199,7 @@ export class Board {
 
   checkRotatingCollisions(rotated) {
     rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
-    if (!this.checkCollisionToOtherBlocks(0, 0, rotated)) {
+    if (!this.checkBorders(0, 0, rotated) && !this.checkCollisionToOtherBlocks(0, 0, rotated)) {
       this.currentBlock = rotated
     }
   }
