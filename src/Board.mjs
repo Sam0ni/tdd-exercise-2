@@ -92,9 +92,9 @@ export class Board {
       board[h][w] = this.board[h][w];
     })
     if (this.currentBlock) {
-      goThroughArray(this.currentBlock.height(), this.currentBlock.width(), (h,w) => {
-        board[this.currentBlock.row+h][this.currentBlock.col+w] = this.currentBlock.blockAt(h, w);
-      })
+      for (const pos of this.currentBlock.nonEmptyBlocks()) {
+      board[pos[0] + this.currentBlock.row][pos[1] + this.currentBlock.col] = this.currentBlock.blockAt(pos[0], pos[1])
+      }
     }
     let boardString = "";
     goThroughArray(this.height, this.width, (h,w) => {
@@ -181,7 +181,7 @@ export class Board {
   }
 
   move(vertical, horizontal) {
-    if (this.checkBorders(vertical, horizontal || this.checkCollisionToOtherBlocks(vertical, horizontal))) {
+    if (this.checkBorders(vertical, horizontal) || this.checkCollisionToOtherBlocks(vertical, horizontal)) {
       return false
     };
     this.currentBlock.row += vertical;
