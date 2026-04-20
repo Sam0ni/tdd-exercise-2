@@ -207,12 +207,18 @@ export class Board {
 
   rotateRight() {
     let rotated = this.currentBlock.rotateRight()
-    this.currentBlock.tetromino = rotated
+    rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
+    if (!this.checkRotatingCollisions(rotated)) {
+      this.currentBlock.tetromino = rotated
+    }
   }
 
   rotateLeft() {
     let rotated = this.currentBlock.rotateLeft()
-    this.currentBlock.tetromino = rotated
+    rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
+    if (!this.checkRotatingCollisions(rotated)) {
+      this.currentBlock.tetromino = rotated
+    }
   }
 
   hasFalling() {
