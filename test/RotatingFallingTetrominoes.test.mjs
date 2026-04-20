@@ -43,7 +43,7 @@ describe("Rotating falling tetrominoes", () => {
     );
   });
 
-  test("a falling tetromino cannot be rotated if no room", () => {
+  test("a falling tetromino cannot be rotated left if no room", () => {
     board.drop(Tetromino.T_SHAPE);
     board.rotateLeft()
     board.moveLeft()
@@ -59,6 +59,34 @@ describe("Rotating falling tetrominoes", () => {
     board.rotateRight()
     moveManyTimes(() => board.moveDown(), 3)
     board.rotateLeft()
+
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       ..........
+       ...TT.T...
+       ..TTTTTT..
+       ...TT.T...`
+    );
+  });
+
+  test("a falling tetromino cannot be rotated right if no room", () => {
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateLeft()
+    board.moveLeft()
+    moveManyTimes(() => board.moveDown(), 4)
+
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateRight()
+    board.moveRight()
+    board.moveRight()
+    moveManyTimes(() => board.moveDown(), 4)
+
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateRight()
+    moveManyTimes(() => board.moveDown(), 3)
+    board.rotateRight()
 
 
     expect(board.toString()).to.equalShape(
