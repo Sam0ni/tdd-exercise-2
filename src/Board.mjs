@@ -205,6 +205,11 @@ export class Board {
       if (!this.checkBorders(0, -1, rotated) && !this.checkCollisionToOtherBlocks(0, -1, rotated)) {
         rotated.col -= 1;
         this.currentBlock = rotated;
+      } else {
+        if (!this.checkBorders(0, 1, rotated) && !this.checkCollisionToOtherBlocks(0, 1, rotated)) {
+          rotated.col += 1;
+          this.currentBlock = rotated;
+        }
       }
     }
   }
