@@ -126,7 +126,7 @@ export class Board {
 
   tick() {
     if (!this.falling) return;
-    if (this.checkBorders(1, 0) || this.checkCollisionToOtherBlocks(1, 0)) {
+    if (this.checkBorders(1, 0) || this.checkCollisionToOtherBlocks(1, 0, this.currentBlock)) {
       this.finishFalling()
       return;
     }
@@ -162,8 +162,8 @@ export class Board {
     })
   }
 
-  checkCollisionToOtherBlocks(vertical, horizontal) {
-    return this.checkCollisions(this.currentBlock, vertical, horizontal, (h, v, block) => {
+  checkCollisionToOtherBlocks(vertical, horizontal, shape) {
+    return this.checkCollisions(shape, vertical, horizontal, (h, v, block) => {
       if (this.board[block[0] + this.currentBlock.row + v][block[1] + this.currentBlock.col + h] != ".") {
         return true
       }
@@ -172,10 +172,12 @@ export class Board {
   }
 
   moveLeft() {
+    if (this.currentBlock === null) return;
     this.move(0, -1)
   }
 
   moveRight() {
+    if (this.currentBlock === null) return;
     this.move(0, 1)
   }
 
@@ -187,7 +189,7 @@ export class Board {
   }
 
   move(vertical, horizontal) {
-    if (this.checkBorders(vertical, horizontal) || this.checkCollisionToOtherBlocks(vertical, horizontal)) {
+    if (this.checkBorders(vertical, horizontal) || this.checkCollisionToOtherBlocks(vertical, horizontal, this.currentBlock)) {
       return false
     };
     this.currentBlock.row += vertical;
@@ -196,28 +198,20 @@ export class Board {
   }
 
   checkRotatingCollisions(rotated) {
-    return this.checkCollisions(rotated, 0, 0, (h, v, block) => {
-      if (this.board[block[0] + rotated.row][block[1] + rotated.col] != ".") {
-        return true
-      }
-      return false
-    })
+    rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
+    if (!this.checkCollisionToOtherBlocks(0, 0, rotated)) {
+      this.currentBlock = rotated
+    }
   }
 
   rotateRight() {
     let rotated = this.currentBlock.rotateRight()
-    rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
-    if (!this.checkRotatingCollisions(rotated)) {
-      this.currentBlock = rotated
-    }
+    this.checkRotatingCollisions(rotated)
   }
 
   rotateLeft() {
     let rotated = this.currentBlock.rotateLeft()
-    rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
-    if (!this.checkRotatingCollisions(rotated)) {
-      this.currentBlock = rotated
-    }
+    this.checkRotatingCollisions(rotated)
   }
 
   hasFalling() {
