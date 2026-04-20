@@ -114,4 +114,20 @@ describe("Rotating falling tetrominoes", () => {
     );
   });
 
+  test("a falling tetromino can be rotated at bottom if room", () => {
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateLeft()
+    moveManyTimes(() => board.moveDown(), 3)
+    board.rotateLeft()
+    board.rotateLeft()
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       ..........
+       ....T.....
+       ....TT....
+       ....T.....`
+    );
+  });
 });
