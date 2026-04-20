@@ -141,7 +141,7 @@ export class Board {
     this.currentBlock = null
   }
 
-  checkCollisions(vertical, horizontal, check) {
+  checkCollisions(shape, vertical, horizontal, check) {
     let allBlocks = this.currentBlock.nonEmptyBlocks();
     for (const block of allBlocks) {
       if (check(horizontal, vertical, block)) {
@@ -152,7 +152,7 @@ export class Board {
   }
 
   checkBorders(vertical, horizontal) {
-    return this.checkCollisions(vertical, horizontal, (h, v, block) => {
+    return this.checkCollisions(this.currentBlock, vertical, horizontal, (h, v, block) => {
       let x = block[1] + this.currentBlock.col + h
       let y = block[0] + this.currentBlock.row + v
       if (y === this.height || x === this.width || x < 0) {
@@ -163,7 +163,7 @@ export class Board {
   }
 
   checkCollisionToOtherBlocks(vertical, horizontal) {
-    return this.checkCollisions(vertical, horizontal, (h, v, block) => {
+    return this.checkCollisions(this.currentBlock, vertical, horizontal, (h, v, block) => {
       if (this.board[block[0] + this.currentBlock.row + v][block[1] + this.currentBlock.col + h] != ".") {
         return true
       }
@@ -209,7 +209,7 @@ export class Board {
     let rotated = this.currentBlock.rotateRight()
     rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
     if (!this.checkRotatingCollisions(rotated)) {
-      this.currentBlock.tetromino = rotated
+      this.currentBlock = rotated
     }
   }
 
@@ -217,7 +217,7 @@ export class Board {
     let rotated = this.currentBlock.rotateLeft()
     rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
     if (!this.checkRotatingCollisions(rotated)) {
-      this.currentBlock.tetromino = rotated
+      this.currentBlock = rotated
     }
   }
 
