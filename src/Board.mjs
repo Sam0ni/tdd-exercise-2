@@ -200,6 +200,13 @@ export class Board {
   checkRotatingCollisions(rotated) {
     rotated = new BoardPiece(rotated, this.currentBlock.row, this.currentBlock.col)
     let checks = [0, 1, -1]
+    for (const check of checks) {
+      if (!this.checkBorders(0, check, rotated) && !this.checkCollisionToOtherBlocks(0, check, rotated)) {
+        rotated.col += check;
+        this.currentBlock = rotated;
+      }
+    }
+    /*
     if (!this.checkBorders(0, 0, rotated) && !this.checkCollisionToOtherBlocks(0, 0, rotated)) {
       this.currentBlock = rotated;
     } else {
@@ -212,7 +219,7 @@ export class Board {
           this.currentBlock = rotated;
         }
       }
-    }
+    }*/
   }
 
   rotateRight() {
