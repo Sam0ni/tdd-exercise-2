@@ -195,6 +195,16 @@ export class Board {
     return true
   }
 
+  checkRotatingCollisions(rotated) {
+    let allBlocks = rotated.nonEmptyBlocks();
+    for (const block of allBlocks) {
+      if (this.board[block[0] + this.currentBlock.row][block[1] + this.currentBlock.col] != ".") {
+        return true
+      }
+    }
+    return false
+  }
+
   rotateRight() {
     let rotated = this.currentBlock.rotateRight()
     this.currentBlock.tetromino = rotated
