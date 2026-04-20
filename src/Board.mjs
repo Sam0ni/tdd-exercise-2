@@ -43,11 +43,11 @@ export class BoardPiece {
   }
 
   rotateRight() {
-    this.tetromino = this.tetromino.rotateRight() 
+    return this.tetromino.rotateRight() 
   }
 
   rotateLeft() {
-    this.tetromino = this.tetromino.rotateLeft() 
+    return this.tetromino.rotateLeft() 
   }
 
   nonEmptyBlocks() {
@@ -196,11 +196,13 @@ export class Board {
   }
 
   rotateRight() {
-    this.currentBlock.rotateRight()
+    let rotated = this.currentBlock.rotateRight()
+    this.currentBlock.tetromino = rotated
   }
 
   rotateLeft() {
-    this.currentBlock.rotateLeft()
+    let rotated = this.currentBlock.rotateLeft()
+    this.currentBlock.tetromino = rotated
   }
 
   hasFalling() {
