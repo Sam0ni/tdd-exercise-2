@@ -173,7 +173,7 @@ export class Board {
 
   moveDown() {
     if (this.currentBlock === null) return;
-    if (this.checkBorders(1, 0)) {
+    if (this.checkBorders(1, 0) || this.checkCollisionToOtherBlocks(1, 0)) {
       this.finishFalling()
       return
     }
