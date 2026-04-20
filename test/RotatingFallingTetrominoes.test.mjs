@@ -206,4 +206,48 @@ describe("Rotating falling tetrominoes", () => {
        ........T.`
     );
   });
+
+  test("a falling tetromino cannot be wallkicked left if no room", () => {
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 2)
+    moveManyTimes(() => board.moveDown(), 5)
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateLeft()
+    moveManyTimes(() => board.moveRight(), 5)
+    moveManyTimes(() => board.moveDown(), 3)
+    board.rotateRight()
+
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       ..........
+       ......T..T
+       ......TTTT
+       ......T..T`
+    );
+  });
+
+  test("a falling tetromino cannot be wallkicked right if no room", () => {
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateLeft()
+    moveManyTimes(() => board.moveLeft(), 1)
+    moveManyTimes(() => board.moveDown(), 5)
+    board.drop(Tetromino.T_SHAPE);
+    board.rotateRight()
+    moveManyTimes(() => board.moveLeft(), 5)
+    moveManyTimes(() => board.moveDown(), 3)
+    board.rotateLeft()
+
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       ..........
+       T..T......
+       TTTT......
+       T..T......`
+    );
+  });
 });
