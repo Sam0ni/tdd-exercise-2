@@ -16,6 +16,10 @@ export class SingleBlock {
   blockAt(h, w) {
     return this.block;
   }
+
+  startHeight() {
+    return 0;
+  }
 }
 
 
@@ -66,7 +70,7 @@ export class BoardPiece {
     for (const block of blocks) {
       min = Math.min(block[0], min);
     }
-    return min;
+    return 0-min;
   }
 }
 
@@ -131,6 +135,7 @@ export class Board {
     this.falling = true;
     let middle = Math.floor((this.width-block.width())/2)
     this.currentBlock = new BoardPiece(block, 0, middle)
+    this.currentBlock.row = this.currentBlock.startHeight()
   }
 
   tick() {
