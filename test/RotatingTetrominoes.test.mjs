@@ -2,6 +2,7 @@
 import { describe, test } from "vitest";
 import { expect } from "chai";
 import { Tetromino } from "../src/Tetromino.mjs";
+import { Tetromino2 } from "../src/Tetromino2.mjs";
 
 function distinctOrientations(shape) {
   const distinct = new Set();
