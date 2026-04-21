@@ -64,8 +64,130 @@ export class RotatingShape {
         return orientations
     }
 
-    rotateLeft() {
-        return this.rotateRight().rotateRight().rotateRight()
+    I_shape() {
+        let orientations = [
+            this.fromString(`
+                ....
+                IIII
+                ....
+                ....
+                `),
+            this.fromString(`
+                ..I.
+                ..I.
+                ..I.
+                ..I.
+                `)
+        ]
+        return orientations
+    }
+
+    O_shape() {
+        let orientations = [
+            this.fromString(`
+                ....
+                .OO.
+                .OO.
+                ....
+                `)
+        ]
+        return orientations
+    }
+
+    S_shape() {
+        let orientations = [
+            this.fromString(`
+                ....
+                .SS.
+                SS..
+                ....
+                `),
+            this.fromString(`
+                S...
+                SS..
+                .S..
+                ....
+                `),
+        ]
+        return orientations
+    }
+
+    Z_shape() {
+        let orientations = [
+            this.fromString(`
+                ....
+                ZZ..
+                .ZZ.
+                ....
+                `),
+            this.fromString(`
+                ..Z.
+                .ZZ.
+                .Z..
+                ....
+                `),
+        ]
+        return orientations
+    }
+
+    L_shape() {
+        let orientations = [
+            this.fromString(`
+                ....
+                LLL.
+                L...
+                ....
+                `),
+            this.fromString(`
+                LL..
+                .L..
+                .L..
+                ....
+                `),
+            this.fromString(`
+                ....
+                ..L.
+                LLL.
+                ....
+                `),
+            this.fromString(`
+                .L..
+                .L..
+                .LL.
+                ....
+                `)
+        ]
+        return orientations
+    }
+
+    J_shape() {
+        let orientations = [
+            this.fromString(`
+                ....
+                JJJ.
+                ..J.
+                ....
+                `),
+            this.fromString(`
+                .J..
+                .J..
+                JJ..
+                ....
+                `),
+            this.fromString(`
+                ....
+                J...
+                JJJ.
+                ....
+                `),
+            this.fromString(`
+                .JJ.
+                .J..
+                .J..
+                ....
+                `)
+        ]
+        return orientations
     }
 
     height() {
