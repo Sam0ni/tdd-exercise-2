@@ -59,6 +59,15 @@ export class BoardPiece {
     })
     return blocks
   }
+
+  startHeight() {
+    let blocks = this.nonEmptyBlocks();
+    let min = 100;
+    for (const block of blocks) {
+      min = Math.min(block[0], min);
+    }
+    return min;
+  }
 }
 
 
