@@ -1,15 +1,3 @@
-function createBlock(size) {
-    let block = [];
-    for (let h = 0; h < size; ++h) {
-        block[h] = [];
-        for (let w = 0; w < size; ++w) {
-            block[h][w] = ".";
-        }
-    }
-    return block
-}
-
-
 
 
 export class RotatingShape {
@@ -34,7 +22,7 @@ export class RotatingShape {
         return shapeString;
     }
 
-    T_shape() {
+    static T_shape() {
         let orientations = [
             this.fromString(`
                 ....
@@ -64,7 +52,7 @@ export class RotatingShape {
         return orientations
     }
 
-    I_shape() {
+    static I_shape() {
         let orientations = [
             this.fromString(`
                 ....
@@ -82,7 +70,7 @@ export class RotatingShape {
         return orientations
     }
 
-    O_shape() {
+    static O_shape() {
         let orientations = [
             this.fromString(`
                 ....
@@ -94,7 +82,7 @@ export class RotatingShape {
         return orientations
     }
 
-    S_shape() {
+    static S_shape() {
         let orientations = [
             this.fromString(`
                 ....
@@ -112,7 +100,7 @@ export class RotatingShape {
         return orientations
     }
 
-    Z_shape() {
+    static Z_shape() {
         let orientations = [
             this.fromString(`
                 ....
@@ -130,7 +118,7 @@ export class RotatingShape {
         return orientations
     }
 
-    L_shape() {
+    static L_shape() {
         let orientations = [
             this.fromString(`
                 ....
@@ -160,7 +148,7 @@ export class RotatingShape {
         return orientations
     }
 
-    J_shape() {
+    static J_shape() {
         let orientations = [
             this.fromString(`
                 ....
