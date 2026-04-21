@@ -4,19 +4,19 @@ export class Tetromino2 {
     orientations;
     currentOrientation;
 
-    static T_SHAPE = Tetromino2(RotatingShape.T_shape(), 0)
+    static T_SHAPE = new Tetromino2(RotatingShape.T_shape(), 0)
 
-    static I_SHAPE = Tetromino2.fromString(RotatingShape.I_shape(), 0)
+    static I_SHAPE = new Tetromino2(RotatingShape.I_shape(), 0)
 
-    static O_SHAPE = Tetromino2.fromString(RotatingShape.O_shape(), 0)
+    static O_SHAPE = new Tetromino2(RotatingShape.O_shape(), 0)
 
-    static L_SHAPE = Tetromino2.fromString(RotatingShape.L_shape(), 0)
+    static L_SHAPE = new Tetromino2(RotatingShape.L_shape(), 0)
 
-    static J_SHAPE = Tetromino2.fromString(RotatingShape.J_shape(), 0)
+    static J_SHAPE = new Tetromino2(RotatingShape.J_shape(), 0)
 
-    static S_SHAPE = Tetromino2.fromString(RotatingShape.S_shape(), 0)
+    static S_SHAPE = new Tetromino2(RotatingShape.S_shape(), 0)
 
-    static Z_SHAPE = Tetromino2.fromString(RotatingShape.Z_shape(), 0)
+    static Z_SHAPE = new Tetromino2(RotatingShape.Z_shape(), 0)
 
     constructor(orientations, currentOrientation) {
         this.orientations = orientations

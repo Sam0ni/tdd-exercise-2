@@ -113,6 +113,7 @@ export class Board {
   }
 
   drop(block) {
+    console.log(block.toString())
     if (this.falling) {
       throw new Error("already falling");
     }

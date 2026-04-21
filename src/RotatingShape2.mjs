@@ -24,44 +24,39 @@ export class RotatingShape {
 
     static T_shape() {
         let orientations = [
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 TTT.
                 .T..
                 ....
                 `),
-            this.fromString(`
-                .T..
+            RotatingShape.fromString(`.T..
                 TT..
                 .T..
                 ....
                 `),
-            this.fromString(`
-                .T..
+            RotatingShape.fromString(`.T..
                 TTT.
                 ....
                 ....
                 `),
-            this.fromString(`
-                .T..
+            RotatingShape.fromString(`.T..
                 .TT.
                 .T..
                 ....
                 `)
         ]
+        console.log(orientations[0].toString())
         return orientations
     }
 
     static I_shape() {
         let orientations = [
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 IIII
                 ....
                 ....
                 `),
-            this.fromString(`
-                ..I.
+            RotatingShape.fromString(`..I.
                 ..I.
                 ..I.
                 ..I.
@@ -72,8 +67,7 @@ export class RotatingShape {
 
     static O_shape() {
         let orientations = [
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 .OO.
                 .OO.
                 ....
@@ -84,14 +78,12 @@ export class RotatingShape {
 
     static S_shape() {
         let orientations = [
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 .SS.
                 SS..
                 ....
                 `),
-            this.fromString(`
-                S...
+            RotatingShape.fromString(`S...
                 SS..
                 .S..
                 ....
@@ -102,14 +94,12 @@ export class RotatingShape {
 
     static Z_shape() {
         let orientations = [
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 ZZ..
                 .ZZ.
                 ....
                 `),
-            this.fromString(`
-                ..Z.
+            RotatingShape.fromString(`..Z.
                 .ZZ.
                 .Z..
                 ....
@@ -120,26 +110,22 @@ export class RotatingShape {
 
     static L_shape() {
         let orientations = [
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 LLL.
                 L...
                 ....
                 `),
-            this.fromString(`
-                LL..
+            RotatingShape.fromString(`LL..
                 .L..
                 .L..
                 ....
                 `),
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 ..L.
                 LLL.
                 ....
                 `),
-            this.fromString(`
-                .L..
+            RotatingShape.fromString(`.L..
                 .L..
                 .LL.
                 ....
@@ -150,26 +136,22 @@ export class RotatingShape {
 
     static J_shape() {
         let orientations = [
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 JJJ.
                 ..J.
                 ....
                 `),
-            this.fromString(`
-                .J..
+            RotatingShape.fromString(`.J..
                 .J..
                 JJ..
                 ....
                 `),
-            this.fromString(`
-                ....
+            RotatingShape.fromString(`....
                 J...
                 JJJ.
                 ....
                 `),
-            this.fromString(`
-                .JJ.
+            RotatingShape.fromString(`.JJ.
                 .J..
                 .J..
                 ....
