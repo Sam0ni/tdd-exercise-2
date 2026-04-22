@@ -40,10 +40,11 @@ describe("The T shape", () => {
   });
 
   test("can be rotated left/counter-clockwise", () => {
-    expect(shape.rotateLeft().toString()).to.equalShape(
-      `.T.
-       TT.
-       .T.`
+    expect(shape2.rotateLeft().toString()).to.equalShape(
+      `.T..
+       .TT.
+       .T..
+       ....`
     );
   });
 
