@@ -1,15 +1,3 @@
-function createBlock(size) {
-    let block = [];
-    for (let h = 0; h < size; ++h) {
-        block[h] = [];
-        for (let w = 0; w < size; ++w) {
-            block[h][w] = ".";
-        }
-    }
-    return block
-}
-
-
 
 
 export class RotatingShape {
@@ -34,19 +22,122 @@ export class RotatingShape {
         return shapeString;
     }
 
-    rotateRight() {
-        let size = this.#shape.length
-        let newShape = createBlock(size)
-        for (let w = size - 1; w >= 0; --w) {
-            for (let h = 0; h < size; ++h) {
-                newShape[h][w] = this.#shape[size - 1 - w][h]
-            }
-        }
-        return new RotatingShape(newShape)
+    static T_shape() {
+        let orientations = [
+            RotatingShape.fromString(`....
+                TTT.
+                .T..
+                ....`),
+            RotatingShape.fromString(`.T..
+                TT..
+                .T..
+                ....`),
+            RotatingShape.fromString(`.T..
+                TTT.
+                ....
+                ....`),
+            RotatingShape.fromString(`.T..
+                .TT.
+                .T..
+                ....`)
+        ]
+        return orientations
     }
 
-    rotateLeft() {
-        return this.rotateRight().rotateRight().rotateRight()
+    static I_shape() {
+        let orientations = [
+            RotatingShape.fromString(`....
+                IIII
+                ....
+                ....`),
+            RotatingShape.fromString(`..I.
+                ..I.
+                ..I.
+                ..I.`)
+        ]
+        return orientations
+    }
+
+    static O_shape() {
+        let orientations = [
+            RotatingShape.fromString(`....
+                .OO.
+                .OO.
+                ....`)
+        ]
+        return orientations
+    }
+
+    static S_shape() {
+        let orientations = [
+            RotatingShape.fromString(`....
+                .SS.
+                SS..
+                ....`),
+            RotatingShape.fromString(`S...
+                SS..
+                .S..
+                ....`),
+        ]
+        return orientations
+    }
+
+    static Z_shape() {
+        let orientations = [
+            RotatingShape.fromString(`....
+                ZZ..
+                .ZZ.
+                ....`),
+            RotatingShape.fromString(`..Z.
+                .ZZ.
+                .Z..
+                ....`),
+        ]
+        return orientations
+    }
+
+    static L_shape() {
+        let orientations = [
+            RotatingShape.fromString(`....
+                LLL.
+                L...
+                ....`),
+            RotatingShape.fromString(`LL..
+                .L..
+                .L..
+                ....`),
+            RotatingShape.fromString(`....
+                ..L.
+                LLL.
+                ....`),
+            RotatingShape.fromString(`.L..
+                .L..
+                .LL.
+                ....`)
+        ]
+        return orientations
+    }
+
+    static J_shape() {
+        let orientations = [
+            RotatingShape.fromString(`....
+                JJJ.
+                ..J.
+                ....`),
+            RotatingShape.fromString(`.J..
+                .J..
+                JJ..
+                ....`),
+            RotatingShape.fromString(`....
+                J...
+                JJJ.
+                ....`),
+            RotatingShape.fromString(`.JJ.
+                .J..
+                .J..
+                ....`)
+        ]
+        return orientations
     }
 
     height() {
