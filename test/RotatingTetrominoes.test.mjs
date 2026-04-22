@@ -18,10 +18,10 @@ function distinctOrientations(shape) {
 }
 
 describe("The T shape", () => {
-  const shape2 = Tetromino2.T_SHAPE;
+  const shape = Tetromino.T_SHAPE;
 
   test("initial orientation", () => {
-    expect(shape2.toString()).to.equalShape(
+    expect(shape.toString()).to.equalShape(
       `....
        TTT.
        .T..
@@ -30,7 +30,7 @@ describe("The T shape", () => {
   });
 
   test("can be rotated right/clockwise", () => {
-    expect(shape2.rotateRight().toString()).to.equalShape(
+    expect(shape.rotateRight().toString()).to.equalShape(
       `.T..
        TT..
        .T..
@@ -39,7 +39,7 @@ describe("The T shape", () => {
   });
 
   test("can be rotated left/counter-clockwise", () => {
-    expect(shape2.rotateLeft().toString()).to.equalShape(
+    expect(shape.rotateLeft().toString()).to.equalShape(
       `.T..
        .TT.
        .T..
@@ -48,7 +48,7 @@ describe("The T shape", () => {
   });
 
   test("has 4 distinct orientations", () => {
-    expect(distinctOrientations(shape2).size).to.equal(4);
+    expect(distinctOrientations(shape).size).to.equal(4);
   });
 });
 
