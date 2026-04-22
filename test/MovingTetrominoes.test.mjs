@@ -87,7 +87,7 @@ describe("Moving tetrominoes", () => {
   });
 
   test("it cannot be moved down beyond the board (will stop falling)", () => {
-    board.drop(Tetromino.T_SHAPE);
+    board.drop(Tetromino2.T_SHAPE);
     moveManyTimes(() => board.moveDown(), 5)
 
     expect(board.toString()).to.equalShape(
@@ -95,8 +95,8 @@ describe("Moving tetrominoes", () => {
        ..........
        ..........
        ..........
-       ....T.....
-       ...TTT....`
+       ...TTT....
+       ....T.....`
     );
     expect(board.hasFalling(), "the tetromino should stop moving").to.be.false;
   });
