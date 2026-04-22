@@ -2,6 +2,7 @@ import { beforeEach, describe, test } from "vitest";
 import { expect } from "chai";
 import { Board } from "../src/Board.mjs";
 import { Tetromino } from "../src/Tetromino.mjs";
+import { Tetromino2 } from "../src/Tetromino2.mjs";
 
 function moveManyTimes(moveFunc, times) {
   for (let i = 0; i < times; i++) {
