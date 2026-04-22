@@ -169,7 +169,7 @@ export class Board {
     return this.checkCollisions(shape, vertical, horizontal, (h, v, block) => {
       let x = block[1] + shape.col + h
       let y = block[0] + shape.row + v
-      if (y === this.height || x === this.width || x < 0) {
+      if (y === this.height || y < 0 || x === this.width || x < 0) {
         return true
       }
       return false
