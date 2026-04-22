@@ -55,10 +55,10 @@ describe("The T shape", () => {
 
 
 describe("The I shape", () => {
-  const shape2 = Tetromino2.I_SHAPE;
+  const shape = Tetromino.I_SHAPE;
 
   test("initial orientation", () => {
-    expect(shape2.toString()).to.equalShape(
+    expect(shape.toString()).to.equalShape(
       `....
        IIII
        ....
@@ -67,7 +67,7 @@ describe("The I shape", () => {
   });
 
   test("can be rotated right/clockwise", () => {
-    expect(shape2.rotateRight().toString()).to.equalShape(
+    expect(shape.rotateRight().toString()).to.equalShape(
       `..I.
        ..I.
        ..I.
@@ -76,7 +76,7 @@ describe("The I shape", () => {
   });
 
   test("can be rotated left/counter-clockwise", () => {
-    expect(shape2.rotateLeft().toString()).to.equalShape(
+    expect(shape.rotateLeft().toString()).to.equalShape(
       `..I.
        ..I.
        ..I.
@@ -85,7 +85,7 @@ describe("The I shape", () => {
   });
 
   test("has 2 distinct orientations", () => {
-    expect(distinctOrientations(shape2).size).to.equal(2);
+    expect(distinctOrientations(shape).size).to.equal(2);
   });
 });
 
