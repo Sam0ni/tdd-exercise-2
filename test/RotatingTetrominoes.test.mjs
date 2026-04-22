@@ -18,7 +18,6 @@ function distinctOrientations(shape) {
 }
 
 describe("The T shape", () => {
-  const shape = Tetromino.T_SHAPE;
   const shape2 = Tetromino2.T_SHAPE;
 
   test("initial orientation", () => {
@@ -56,7 +55,6 @@ describe("The T shape", () => {
 
 
 describe("The I shape", () => {
-  const shape = Tetromino.I_SHAPE;
   const shape2 = Tetromino2.I_SHAPE;
 
   test("initial orientation", () => {
@@ -78,12 +76,11 @@ describe("The I shape", () => {
   });
 
   test("can be rotated left/counter-clockwise", () => {
-    expect(shape.rotateLeft().toString()).to.equalShape(
-      `..I..
-       ..I..
-       ..I..
-       ..I..
-       .....`
+    expect(shape2.rotateLeft().toString()).to.equalShape(
+      `..I.
+       ..I.
+       ..I.
+       ..I.`
     );
   });
 
@@ -95,7 +92,6 @@ describe("The I shape", () => {
 
 
 describe("The O shape", () => {
-  const shape = Tetromino.O_SHAPE;
   const shape2 = Tetromino2.O_SHAPE;
 
   test("initial orientation", () => {
