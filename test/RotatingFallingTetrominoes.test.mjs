@@ -78,20 +78,20 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino cannot be rotated right if no room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
     board.moveLeft()
     moveManyTimes(() => board.moveDown(), 4)
 
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     board.moveRight()
     board.moveRight()
     moveManyTimes(() => board.moveDown(), 4)
 
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     moveManyTimes(() => board.moveDown(), 3)
@@ -109,7 +109,7 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino cannot be rotated at bottom if no room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     board.rotateLeft()
@@ -127,7 +127,7 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino can be rotated at bottom if room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
     moveManyTimes(() => board.moveDown(), 3)
@@ -145,7 +145,7 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino can be wallkicked from right if room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
     moveManyTimes(() => board.moveRight(), 5)
@@ -162,7 +162,7 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino can be wallkicked from left if room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     moveManyTimes(() => board.moveLeft(), 5)
@@ -179,12 +179,12 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino can be wallkicked right from another block if room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
     moveManyTimes(() => board.moveLeft(), 5)
     moveManyTimes(() => board.moveDown(), 5)
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     moveManyTimes(() => board.moveLeft(), 2)
