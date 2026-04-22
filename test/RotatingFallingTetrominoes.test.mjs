@@ -109,7 +109,10 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino cannot be rotated at bottom if no room", () => {
-    board.drop(Tetromino.T_SHAPE);
+    board.drop(Tetromino2.T_SHAPE);
+    board.tick()
+    board.rotateLeft()
+    board.rotateLeft()
     moveManyTimes(() => board.moveDown(), 4)
     board.rotateLeft()
 
