@@ -179,12 +179,14 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino can be wallkicked right from another block if room", () => {
-    board.drop(Tetromino.T_SHAPE);
-    board.rotateLeft()
+    board.drop(Tetromino2.T_SHAPE);
+    board.tick()
+    board.rotateRight()
     moveManyTimes(() => board.moveLeft(), 5)
     moveManyTimes(() => board.moveDown(), 5)
-    board.drop(Tetromino.T_SHAPE);
-    board.rotateRight()
+    board.drop(Tetromino2.T_SHAPE);
+    board.tick()
+    board.rotateLeft()
     moveManyTimes(() => board.moveLeft(), 2)
     moveManyTimes(() => board.moveDown(), 3)
     board.rotateLeft()
