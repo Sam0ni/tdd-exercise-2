@@ -1,4 +1,4 @@
-import { RotatingShape } from "./RotatingShape2.mjs";
+import { RotatingShape } from "./RotatingShape.mjs";
 
 export class Tetromino {
     orientations;
