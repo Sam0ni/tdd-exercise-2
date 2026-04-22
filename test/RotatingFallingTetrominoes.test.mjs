@@ -17,7 +17,7 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino can be rotated right", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
 
@@ -32,7 +32,7 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino can be rotated left", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
 
@@ -47,20 +47,20 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino cannot be rotated left if no room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
     board.moveLeft()
     moveManyTimes(() => board.moveDown(), 4)
 
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     board.moveRight()
     board.moveRight()
     moveManyTimes(() => board.moveDown(), 4)
 
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     moveManyTimes(() => board.moveDown(), 3)
