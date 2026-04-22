@@ -2,7 +2,6 @@ import { beforeEach, describe, test } from "vitest";
 import { expect } from "chai";
 import { Board } from "../src/Board.mjs";
 import { Tetromino } from "../src/Tetromino.mjs";
-import { Tetromino2 } from "../src/Tetromino2.mjs";
 
 function moveManyTimes(moveFunc, times) {
   for (let i = 0; i < times; i++) {
@@ -122,9 +121,9 @@ describe("Moving tetrominoes", () => {
   });
 
   test("it cannot be moved right through other blocks", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     moveManyTimes(() => board.moveDown(), 5)
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     moveManyTimes(() => board.moveLeft(), 3)
     moveManyTimes(() => board.moveDown(), 4)
     board.moveRight()
@@ -142,9 +141,9 @@ describe("Moving tetrominoes", () => {
   });
 
   test("it cannot be moved down through other blocks", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     moveManyTimes(() => board.moveDown(), 5)
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     moveManyTimes(() => board.moveDown(), 3)
 
     expect(board.toString()).to.equalShape(
