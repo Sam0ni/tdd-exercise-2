@@ -2,7 +2,6 @@ import { beforeEach, describe, test } from "vitest";
 import { expect } from "chai";
 import { Board } from "../src/Board.mjs";
 import { Tetromino } from "../src/Tetromino.mjs";
-import { Tetromino2 } from "../src/Tetromino2.mjs";
 
 function moveManyTimes(moveFunc, times) {
   for (let i = 0; i < times; i++) {
@@ -203,12 +202,12 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino can be wallkicked left from another block if room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     moveManyTimes(() => board.moveRight(), 5)
     moveManyTimes(() => board.moveDown(), 5)
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
     moveManyTimes(() => board.moveRight(), 3)
@@ -227,12 +226,12 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino cannot be wallkicked left if no room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     moveManyTimes(() => board.moveRight(), 2)
     moveManyTimes(() => board.moveDown(), 5)
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
     moveManyTimes(() => board.moveRight(), 5)
@@ -251,12 +250,12 @@ describe("Rotating falling tetrominoes", () => {
   });
 
   test("a falling tetromino cannot be wallkicked right if no room", () => {
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateRight()
     moveManyTimes(() => board.moveLeft(), 1)
     moveManyTimes(() => board.moveDown(), 5)
-    board.drop(Tetromino2.T_SHAPE);
+    board.drop(Tetromino.T_SHAPE);
     board.tick()
     board.rotateLeft()
     moveManyTimes(() => board.moveLeft(), 5)
