@@ -108,10 +108,11 @@ describe("The O shape", () => {
   });
 
   test("cannot be rotated right/clockwise", () => {
-    expect(shape.rotateRight().toString()).to.equalShape(
-      `.OO
-       .OO
-       ...`
+    expect(shape2.rotateRight().toString()).to.equalShape(
+      `....
+       .OO.
+       .OO.
+       ....`
     );
   });
 
