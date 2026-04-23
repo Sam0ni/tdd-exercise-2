@@ -1,3 +1,5 @@
+import { replace } from "lodash";
+
 export class SingleBlock {
   block;
 
@@ -251,12 +253,15 @@ export class Board {
   }
 
   clearLines(clears) {
+    let clearedNumber = clears.length;
     for (const h of clears) {
-      for (let w = 0; w < this.width; ++w) {
-        this.board[h][w] = ".";
+      let replaceRow = h - clearedNumber;
+      let newRow = replaceRow < 0 ? new Array(this.width).fill(".") : this.board[replaceRow];
+      this.board[h] = newRow;
+      if (replaceRow >=0) {
+        this.board[replaceRow] = new Array(this.width).fill(".");
       }
     }
-    this.dropBlocksInAir()
   }
 
   dropBlocksInAir() {
