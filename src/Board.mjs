@@ -232,6 +232,14 @@ export class Board {
     this.checkRotatingCollisions(rotated)
   }
 
+  checkLineClear() {
+    for (let h = 0; h < this.board.height; ++h) {
+      for (let w = 0; w < this.board.width; ++w) {
+        
+      }
+    }
+  }
+
   hasFalling() {
     return this.falling;
   }
