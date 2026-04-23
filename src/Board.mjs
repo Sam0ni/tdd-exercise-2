@@ -258,6 +258,18 @@ export class Board {
     }
   }
 
+  dropBlocksInAir() {
+    let blocks = this.nonEmptyBlocks()
+    blocks.reverse()
+    for (const block of blocks) {
+      let height = block[0];
+      let width = block[1];
+      while (true) {
+        
+      }
+    }
+  }
+
   nonEmptyBlocks() {
     let blocks = [];
     goThroughArray(this.height(), this.width(), (h, w) => {
