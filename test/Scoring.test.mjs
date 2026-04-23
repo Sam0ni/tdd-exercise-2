@@ -36,4 +36,40 @@ describe("Scoring", () => {
 
     expect(scoring.getScore()).to.equal(40);
   });
+
+  test("Double line clear gives 100 points at level 0", () => {
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+    
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 3)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 2)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 1)
+    fallToBottom(board)
+
+    expect(scoring.getScore()).to.equal(100);
+  });
 });
