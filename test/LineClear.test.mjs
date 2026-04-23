@@ -98,5 +98,51 @@ describe("Line clear", () => {
        .....T.L`
     );
   });
+
+  test("Two lines clear when blocks are aligned properly", () => {
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+    
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 3)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 2)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 1)
+    fallToBottom(board)
+
+    console.log(board.toString())
+    
+
+    expect(board.toString()).to.equalShape(
+      `........
+       ........
+       ........
+       ........
+       ......II
+       ......II`
+    );
+  });
 });
 
