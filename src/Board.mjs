@@ -153,6 +153,7 @@ export class Board {
     }
     this.falling = false;
     this.currentBlock = null
+    this.checkLineClear()
   }
 
   checkCollisions(shape, vertical, horizontal, check) {
