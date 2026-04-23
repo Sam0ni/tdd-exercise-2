@@ -247,7 +247,7 @@ export class Board {
         clears.push(h);
       }
     }
-    this.clearLines(clears);
+    if (clears.length > 0) this.clearLines(clears);
   }
 
   clearLines(clears) {
@@ -256,6 +256,7 @@ export class Board {
         this.board[h][w] = ".";
       }
     }
+    this.dropBlocksInAir()
   }
 
   dropBlocksInAir() {
@@ -278,8 +279,8 @@ export class Board {
 
   nonEmptyBlocks() {
     let blocks = [];
-    goThroughArray(this.height(), this.width(), (h, w) => {
-      if (this.blockAt(h, w) != ".") {
+    goThroughArray(this.height, this.width, (h, w) => {
+      if (this.board[h][w] != ".") {
           blocks.push([h, w])
         }
     })
