@@ -265,7 +265,13 @@ export class Board {
       let height = block[0];
       let width = block[1];
       while (true) {
-        
+        if (((height + 1) < this.height) && this.board[height + 1][width] === ".") {
+          height += 1
+        } else {
+          this.board[height][width] = this.board[block[0]][block[1]]
+          this.board[block[0]][block[1]] = "."
+          break
+        }
       }
     }
   }
