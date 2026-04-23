@@ -264,16 +264,6 @@ export class Board {
     }
   }
 
-  nonEmptyBlocks() {
-    let blocks = [];
-    goThroughArray(this.height, this.width, (h, w) => {
-      if (this.board[h][w] != ".") {
-          blocks.push([h, w])
-        }
-    })
-    return blocks
-  }
-
   hasFalling() {
     return this.falling;
   }
