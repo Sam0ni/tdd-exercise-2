@@ -1,0 +1,38 @@
+
+import { beforeEach, describe, test } from "vitest";
+import { expect } from "chai";
+import { Board } from "../src/Board.mjs";
+import { Tetromino } from "../src/Tetromino.mjs";
+
+function fallToBottom(board) {
+  for (let i = 0; i < 10; i++) {
+    board.tick();
+  }
+}
+
+function moveManyTimes(moveFunc, times) {
+  for (let i = 0; i < times; i++) {
+    moveFunc();
+  }
+}
+
+describe("Scoring", () => {
+  let board;
+  let scoring;
+  beforeEach(() => {
+    scoring = new ScoreKeeper()
+    board = new Board(8, 6, scoring);
+  });
+
+  test("Single line clear gives 40 points at level 0", () => {
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveRight(), 4)
+    fallToBottom(board)
+
+    expect(scoring.getScore()).to.equal(40);
+  });
+});
