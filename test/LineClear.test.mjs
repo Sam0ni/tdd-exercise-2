@@ -4,6 +4,17 @@ import { expect } from "chai";
 import { Board } from "../src/Board.mjs";
 import { Tetromino } from "../src/Tetromino.mjs";
 
+class dummyScore {
+
+    constructor() {
+
+    }
+
+    update() {
+
+    }
+}
+
 function fallToBottom(board) {
   for (let i = 0; i < 10; i++) {
     board.tick();
@@ -19,7 +30,7 @@ function moveManyTimes(moveFunc, times) {
 describe("Line clear", () => {
   let board;
   beforeEach(() => {
-    board = new Board(8, 6);
+    board = new Board(8, 6, new dummyScore());
   });
 
   test("Single line clears when blocks are aligned properly", () => {
@@ -307,7 +318,7 @@ describe("Line clear", () => {
   });
 
   test("Line doesn't clear under a line clear", () => {
-    board = new Board(6, 6);
+    board = new Board(6, 6, new dummyScore());
     board.drop(Tetromino.T_SHAPE);
     moveManyTimes(() => board.moveLeft(), 2)
     fallToBottom(board)
