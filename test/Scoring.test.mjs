@@ -112,4 +112,48 @@ describe("Scoring", () => {
 
     expect(scoring.getScore()).to.equal(300);
   });
+
+  test("Quadruple line clear gives 1200 points at level 0", () => {
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+    
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 3)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 2)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 1)
+    fallToBottom(board)
+
+    expect(scoring.getScore()).to.equal(1200);
+  });
 });
