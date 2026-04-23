@@ -40,5 +40,34 @@ describe("Line clear", () => {
        ........`
     );
   });
+
+  test("Blocks in air drop to the bottom when line clears", () => {
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+    
+    board.drop(Tetromino.T_SHAPE);
+    board.moveRight()
+    board.moveRight()
+    board.tick()
+    board.rotateRight()
+    board.rotateRight()
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 4)
+    fallToBottom(board)
+
+    expect(board.toString()).to.equalShape(
+      `........
+       ........
+       ........
+       .......I
+       .......I
+       .....T.I`
+    );
+  });
 });
 
