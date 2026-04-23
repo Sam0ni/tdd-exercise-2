@@ -249,6 +249,14 @@ export class Board {
     this.clearLines(clears);
   }
 
+  clearLines(clears) {
+    for (const h of clears) {
+      for (let w = 0; w < this.width; ++w) {
+        this.board[h][w] = ".";
+      }
+    }
+  }
+
   hasFalling() {
     return this.falling;
   }
