@@ -305,4 +305,25 @@ describe("Line clear", () => {
        IIIIIIII.`
     );
   });
+
+  test("Line doesn't clear under a line clear", () => {
+    board = new Board(6, 6);
+    board.drop(Tetromino.T_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 2)
+    fallToBottom(board)
+
+    board.drop(Tetromino.T_SHAPE);
+    moveManyTimes(() => board.moveRight(), 2)
+    fallToBottom(board)
+    
+
+    expect(board.toString()).to.equalShape(
+      `......
+       ......
+       ......
+       ......
+       ......
+       .T..T.`
+    );
+  });
 });
