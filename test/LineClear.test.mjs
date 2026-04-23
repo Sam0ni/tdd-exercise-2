@@ -284,4 +284,25 @@ describe("Line clear", () => {
        .IIIIIIII`
     );
   });
+
+  test("Line doesn't clear if block is missing from the right", () => {
+    board = new Board(9, 6);
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 2)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveRight(), 2)
+    fallToBottom(board)
+    
+
+    expect(board.toString()).to.equalShape(
+      `.........
+       .........
+       .........
+       .........
+       .........
+       IIIIIIII.`
+    );
+  });
 });
