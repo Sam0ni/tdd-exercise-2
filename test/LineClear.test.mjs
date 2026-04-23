@@ -243,7 +243,7 @@ describe("Line clear", () => {
     );
   });
 
-  test("Line doesn't clear if block is missing form the middle", () => {
+  test("Line doesn't clear if block is missing from the middle", () => {
     board = new Board(9, 6);
     board.drop(Tetromino.I_SHAPE);
     moveManyTimes(() => board.moveLeft(), 4)
@@ -261,6 +261,27 @@ describe("Line clear", () => {
        .........
        .........
        IIII.IIII`
+    );
+  });
+
+  test("Line doesn't clear if block is missing from the left", () => {
+    board = new Board(9, 6);
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 1)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveRight(), 4)
+    fallToBottom(board)
+    
+
+    expect(board.toString()).to.equalShape(
+      `.........
+       .........
+       .........
+       .........
+       .........
+       .IIIIIIII`
     );
   });
 });
