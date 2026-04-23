@@ -190,5 +190,77 @@ describe("Line clear", () => {
        ....IIII`
     );
   });
-});
 
+  test("Four lines clear when blocks are aligned properly", () => {
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+    
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 3)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 2)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    board.tick()
+    board.rotateRight()
+    moveManyTimes(() => board.moveRight(), 1)
+    fallToBottom(board)
+    
+
+    expect(board.toString()).to.equalShape(
+      `........
+       ........
+       ........
+       ........
+       ........
+       ........`
+    );
+  });
+
+  test("Line doesn't clear if block is missing form the middle", () => {
+    board = new Board(9, 6);
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveLeft(), 4)
+    fallToBottom(board)
+
+    board.drop(Tetromino.I_SHAPE);
+    moveManyTimes(() => board.moveRight(), 4)
+    fallToBottom(board)
+    
+
+    expect(board.toString()).to.equalShape(
+      `.........
+       .........
+       .........
+       .........
+       .........
+       IIII.IIII`
+    );
+  });
+});
