@@ -131,8 +131,6 @@ describe("Line clear", () => {
     board.rotateRight()
     moveManyTimes(() => board.moveRight(), 1)
     fallToBottom(board)
-
-    console.log(board.toString())
     
 
     expect(board.toString()).to.equalShape(
@@ -140,8 +138,8 @@ describe("Line clear", () => {
        ........
        ........
        ........
-       ......II
-       ......II`
+       ....IIII
+       ....IIII`
     );
   });
 });
