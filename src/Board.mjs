@@ -233,9 +233,14 @@ export class Board {
   }
 
   checkLineClear() {
-    for (let h = 0; h < this.board.height; ++h) {
-      for (let w = 0; w < this.board.width; ++w) {
-        
+    let clears = [];
+    for (let h = 0; h < this.height; ++h) {
+      let clear = true;
+      for (let w = 0; w < this.width; ++w) {
+        if (this.board[h][w] === ".") {
+          clear = false;
+          break;
+        }
       }
     }
   }
