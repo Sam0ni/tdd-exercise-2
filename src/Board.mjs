@@ -242,7 +242,11 @@ export class Board {
           break;
         }
       }
+      if (clear) {
+        clears.push(h);
+      }
     }
+    this.clearLines(clears);
   }
 
   hasFalling() {
