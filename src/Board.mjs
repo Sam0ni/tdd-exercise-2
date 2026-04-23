@@ -100,12 +100,14 @@ export class Board {
   currentBlock;
   falling;
   board;
+  scoreKeeper
 
-  constructor(width, height) {
+  constructor(width, height, scoreKeeper) {
     this.width = width;
     this.height = height;
     this.falling = false;
     this.board = createArrayOfSize(height, width);
+    this.scoreKeeper = scoreKeeper
   }
 
 
@@ -262,6 +264,7 @@ export class Board {
         this.board[replaceRow] = new Array(this.width).fill(".");
       }
     }
+    this.scoreKeeper.update(0, clearedNumber);
   }
 
   hasFalling() {

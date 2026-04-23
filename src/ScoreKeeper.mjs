@@ -10,6 +10,10 @@ export class ScoreKeeper {
 
     update(level, linesCleared) {
         let pointsRewarded = this.clearScores[linesCleared - 1] * (level+1);
-        score += pointsRewarded;
+        this.score += pointsRewarded;
+    }
+
+    getScore() {
+        return this.score
     }
 }
