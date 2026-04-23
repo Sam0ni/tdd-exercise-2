@@ -254,7 +254,7 @@ export class Board {
 
   clearLines(clears) {
     let clearedNumber = clears.length;
-    for (const h of clears) {
+    for (let h = Math.max(...clears); h >= 0; --h) {
       let replaceRow = h - clearedNumber;
       let newRow = replaceRow < 0 ? new Array(this.width).fill(".") : this.board[replaceRow];
       this.board[h] = newRow;
