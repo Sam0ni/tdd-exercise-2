@@ -209,4 +209,10 @@ describe("ScoreKeeper", () => {
 
     expect(scoring.getScore()).to.equal(1200);
   });
+
+  test("Quadruple line clear gives 1200 points more per level (12000 at level 9)", () => {
+    scoring.update(9, 4)
+
+    expect(scoring.getScore()).to.equal(12000);
+  });
 });
