@@ -203,4 +203,10 @@ describe("ScoreKeeper", () => {
 
     expect(scoring.getScore()).to.equal(900);
   });
+
+  test("Triple line clear gives 300 points more per level (1200 at level 3)", () => {
+    scoring.update(3, 3)
+
+    expect(scoring.getScore()).to.equal(1200);
+  });
 });
