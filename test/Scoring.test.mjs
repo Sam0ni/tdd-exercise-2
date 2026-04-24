@@ -170,4 +170,18 @@ describe("Scoring", () => {
   
       expect(scoring.getScore()).to.equal(0);
     });
+
+  test("Score updates only for lines cleared, not the incomplete ones under it", () => {
+      board = new Board(6, 6, scoring);
+      board.drop(Tetromino.T_SHAPE);
+      moveManyTimes(() => board.moveLeft(), 2)
+      fallToBottom(board)
+  
+      board.drop(Tetromino.T_SHAPE);
+      moveManyTimes(() => board.moveRight(), 2)
+      fallToBottom(board)
+      
+  
+      expect(scoring.getScore()).to.equal(40);
+    });
 });
