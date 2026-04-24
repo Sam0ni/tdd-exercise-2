@@ -6,7 +6,7 @@ describe("Shuffle bag", () => {
   let values = [1,2,3,4,5];
   let bag;
   beforeEach(() => {
-    bag = ShuffleBag(values.length*2)
+    bag = ShuffleBag()
     for (let i = 0; i < values.length; ++i) {
         bag.add(values[i], 2);
     }
