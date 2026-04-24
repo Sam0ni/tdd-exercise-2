@@ -12,6 +12,8 @@ export class ShuffleBag{
         if (this.currentPosition < 1) {
             this.currentPosition = this.bag.length - 1;
             this.currentItem = this.bag[0];
+
+            return this.currentItem;
         }
 
         let pos = Math.floor(Math.random() * (this.currentPosition + 1))
