@@ -156,4 +156,18 @@ describe("Scoring", () => {
 
     expect(scoring.getScore()).to.equal(1200);
   });
+
+  test("A non-lineclear doesn't give any points", () => {
+      board = new Board(9, 6, scoring);
+      board.drop(Tetromino.I_SHAPE);
+      moveManyTimes(() => board.moveLeft(), 4)
+      fallToBottom(board)
+  
+      board.drop(Tetromino.I_SHAPE);
+      moveManyTimes(() => board.moveRight(), 4)
+      fallToBottom(board)
+      
+  
+      expect(scoring.getScore()).to.equal(0);
+    });
 });
