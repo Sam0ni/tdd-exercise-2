@@ -68,4 +68,18 @@ describe("Shuffle bag with tetrominoes", () => {
         expect(valuesInBag).to.include(values[i]);
     }
   });
+
+  test("Two equal length runs of shuffle bag are not in same order", () => {
+    let valuesInBag = [];
+    let valuesInBag2 = [];
+    for (let i = 0; i < values.length*2; ++i) {
+        valuesInBag.push(bag.Next())
+    }
+
+    for (let i = 0; i < values.length*2; ++i) {
+        valuesInBag2.push(bag.Next())
+    }
+
+    expect(valuesInBag).to.not.deep.equal(valuesInBag2);
+  });
 });
