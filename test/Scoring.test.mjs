@@ -185,3 +185,16 @@ describe("Scoring", () => {
       expect(scoring.getScore()).to.equal(40);
     });
 });
+
+describe("ScoreKeeper", () => {
+  let scoring;
+  beforeEach(() => {
+    scoring = new ScoreKeeper()
+  });
+
+  test("Single line clear gives 40 points more per level (120 at level 2)", () => {
+    scoring.update(2, 1)
+
+    expect(scoring.getScore()).to.equal(120);
+  });
+});
