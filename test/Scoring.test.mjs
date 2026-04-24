@@ -197,4 +197,10 @@ describe("ScoreKeeper", () => {
 
     expect(scoring.getScore()).to.equal(120);
   });
+
+  test("Double line clear gives 100 points more per level (900 at level 8)", () => {
+    scoring.update(8, 2)
+
+    expect(scoring.getScore()).to.equal(900);
+  });
 });
