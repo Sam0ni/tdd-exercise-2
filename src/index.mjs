@@ -1,5 +1,5 @@
 import { Board } from "./Board.mjs";
-import { ScoringSystem } from "./ScoringSystem.mjs";
+import { ScoreKeeper } from "./ScoreKeeper.mjs"
 import { ShuffleBag } from "./ShuffleBag.mjs";
 import { Tetromino } from "./Tetromino.mjs";
 
@@ -14,12 +14,10 @@ function initGame() {
     tickDuration: 1000,
     nextTick: 0,
   };
-  game.scoring = new ScoringSystem();
-  game.board = new Board(game.columns, game.rows);
-  game.board.onClearLine = (lineCount) => {
-    game.scoring.linesCleared(lineCount);
-  };
-  game.tetrominoes = new ShuffleBag([
+  game.scoring = new ScoreKeeper();
+  game.board = new Board(game.columns, game.rows, game.scoring);
+  game.tetrominoes = new ShuffleBag();
+  game.tetrominoes.add([
     Tetromino.I_SHAPE,
     Tetromino.T_SHAPE,
     Tetromino.L_SHAPE,
@@ -28,7 +26,7 @@ function initGame() {
     Tetromino.S_SHAPE,
     Tetromino.Z_SHAPE,
     Tetromino.O_SHAPE,
-  ]);
+  ], 2)
 
   document.addEventListener("keydown", (event) => {
     if (event.code === "Space") {
