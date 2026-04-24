@@ -36,5 +36,15 @@ describe("Shuffle bag", () => {
 
     expect(valuesInBag).to.not.deep.equal(valuesInBag2);
   });
+
+  test("Shuffle bag contains every value put in it twice", () => {
+    let valuesInBag = [];
+    for (let i = 0; i < values.length*2; ++i) {
+        valuesInBag.push(bag.Next())
+    }
+    for (let i = 0; i < values.length; ++i) {
+        expect(valuesInBag.filter(x => x==values[i]).length).to.equal(2);
+    }
+  });
 });
 
