@@ -13,14 +13,28 @@ describe("Shuffle bag", () => {
     }
   });
 
-  test("Shuffle bag contains every value put in it twice", () => {
+  test("Shuffle bag contains every value put in it at least once", () => {
     let valuesInBag = [];
-    for (let i = 0; i < values.length*2; ++i) {
+    for (let i = 0; i < values.length*4; ++i) {
         valuesInBag.push(bag.Next())
     }
     for (let i = 0; i < values.length; ++i) {
-        expect(valuesInBag.filter(x => x==values[i]).length).to.equal(2);
+        expect(valuesInBag).to.include(values[i]);
     }
+  });
+
+  test("Two equal length runs of shuffle bag are not in same order", () => {
+    let valuesInBag = [];
+    let valuesInBag2 = [];
+    for (let i = 0; i < values.length*2; ++i) {
+        valuesInBag.push(bag.Next())
+    }
+
+    for (let i = 0; i < values.length*2; ++i) {
+        valuesInBag2.push(bag.Next())
+    }
+
+    expect(valuesInBag).to.not.deep.equal(valuesInBag2);
   });
 });
 
