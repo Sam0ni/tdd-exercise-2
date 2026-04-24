@@ -17,7 +17,7 @@ function initGame() {
   game.scoring = new ScoreKeeper();
   game.board = new Board(game.columns, game.rows, game.scoring);
   game.tetrominoes = new ShuffleBag();
-  game.tetrominoes.add([
+  let tet = [
     Tetromino.I_SHAPE,
     Tetromino.T_SHAPE,
     Tetromino.L_SHAPE,
@@ -26,7 +26,10 @@ function initGame() {
     Tetromino.S_SHAPE,
     Tetromino.Z_SHAPE,
     Tetromino.O_SHAPE,
-  ], 2)
+  ]
+  for (let i = 0; i < tet.length; ++i) {
+    game.tetrominoes.add(tet[i], 2)
+  }
 
   document.addEventListener("keydown", (event) => {
     if (event.code === "Space") {
@@ -71,7 +74,7 @@ function progressTime(game, timestamp) {
 
 function tick(game) {
   if (!game.board.hasFalling()) {
-    game.board.drop(game.tetrominoes.next());
+    game.board.drop(game.tetrominoes.Next());
   } else {
     game.board.tick();
   }

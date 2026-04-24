@@ -1,4 +1,3 @@
-import { replace } from "lodash";
 
 export class SingleBlock {
   block;
@@ -110,8 +109,7 @@ export class Board {
     this.scoreKeeper = scoreKeeper
   }
 
-
-  toString() {
+  toArray() {
     let board = createArrayOfSize(this.height, this.width);
     goThroughArray(this.height, this.width, (h, w) => {
       board[h][w] = this.board[h][w];
@@ -121,12 +119,23 @@ export class Board {
       board[pos[0] + this.currentBlock.row][pos[1] + this.currentBlock.col] = this.currentBlock.blockAt(pos[0], pos[1])
       }
     }
+    return board
+  }
+
+
+  toString() {
+    let board = this.toArray()
     let boardString = "";
     goThroughArray(this.height, this.width, (h,w) => {
       boardString += board[h][w];
       if (w === this.width-1) boardString += "\n";
     })
     return boardString;
+  }
+
+  cellAt(r, c) {
+    let board = this.toArray();
+    return board[r][c];
   }
 
   drop(block) {
