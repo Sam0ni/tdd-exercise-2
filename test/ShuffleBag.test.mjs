@@ -2,6 +2,7 @@
 import { beforeEach, describe, test } from "vitest";
 import { expect } from "chai";
 import { ShuffleBag } from "../src/ShuffleBag.mjs";
+import { Tetromino } from "../src/Tetromino.mjs";
 
 describe("Shuffle bag", () => {
   let values = [1,2,3,4,5];
@@ -48,3 +49,23 @@ describe("Shuffle bag", () => {
   });
 });
 
+describe("Shuffle bag with tetrominoes", () => {
+  let values = [Tetromino.I_SHAPE, Tetromino.T_SHAPE, Tetromino.J_SHAPE, Tetromino.S_SHAPE, Tetromino.O_SHAPE, Tetromino.L_SHAPE, Tetromino.Z_SHAPE];
+  let bag;
+  beforeEach(() => {
+    bag = new ShuffleBag()
+    for (let i = 0; i < values.length; ++i) {
+        bag.add(values[i], 3);
+    }
+  });
+
+  test("Shuffle bag contains every tetromino in it at least once", () => {
+    let valuesInBag = [];
+    for (let i = 0; i < values.length*4; ++i) {
+        valuesInBag.push(bag.Next())
+    }
+    for (let i = 0; i < values.length; ++i) {
+        expect(valuesInBag).to.include(values[i]);
+    }
+  });
+});
