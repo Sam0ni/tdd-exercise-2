@@ -1,12 +1,13 @@
 
 import { beforeEach, describe, test } from "vitest";
 import { expect } from "chai";
+import { ShuffleBag } from "../src/ShuffleBag.mjs";
 
 describe("Shuffle bag", () => {
   let values = [1,2,3,4,5];
   let bag;
   beforeEach(() => {
-    bag = ShuffleBag()
+    bag = new ShuffleBag()
     for (let i = 0; i < values.length; ++i) {
         bag.add(values[i], 2);
     }
